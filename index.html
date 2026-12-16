@@ -1,0 +1,2582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grade 8 - Unit 6: Lifestyles Quest (Global Success)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Nunito', sans-serif;
+      background-color: #f4f9f9;
+      color: #1e293b;
+      overflow-x: hidden;
+    }
+    .font-display {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .bg-atlas {
+      background-color: #f3f9f9;
+      background-image: radial-gradient(#0d94881a 1.5px, transparent 1.5px), radial-gradient(#f9731614 1.5px, #f3f9f9 1.5px);
+      background-size: 30px 30px;
+      background-position: 0 0, 15px 15px;
+    }
+    .single-underline {
+      text-decoration-line: underline;
+      text-decoration-style: solid;
+      text-decoration-color: #0d9488;
+      text-decoration-thickness: 2.5px;
+      text-underline-offset: 4px;
+    }
+    .double-underline {
+      text-decoration-line: underline;
+      text-decoration-style: double;
+      text-decoration-color: #ea580c;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 4px;
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.95); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop {
+      animation: popIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes globeFloat {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-4px) rotate(4deg); }
+    }
+    .globe-float {
+      animation: globeFloat 3.6s ease-in-out infinite;
+    }
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #e6f4f1;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #14b8a6;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #0d9488;
+    }
+  </style>
+</head>
+<body class="bg-atlas min-h-screen flex flex-col">
+
+  <!-- Top Sticky Header -->
+  <header class="sticky top-0 z-40 bg-gradient-to-r from-teal-800 via-teal-700 to-cyan-700 text-white shadow-lg border-b-4 border-amber-400">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-3">
+        <button onclick="toggleMobileSidebar()" class="lg:hidden p-2.5 rounded-xl bg-white/15 hover:bg-white/25 active:scale-95 transition" aria-label="Open Menu">
+          <i class="fa-solid fa-bars text-lg"></i>
+        </button>
+        <button onclick="navigateTo('home')" class="flex items-center gap-2.5 text-left group">
+          <div class="w-10 h-10 rounded-xl bg-amber-400 text-teal-950 flex items-center justify-center shadow-md globe-float shrink-0">
+            <i class="fa-solid fa-earth-asia text-xl"></i>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-[11px] font-extrabold uppercase tracking-wider bg-amber-400/20 text-amber-200 px-2 py-0.5 rounded-full border border-amber-300/30">Global Success 8</span>
+              <span class="hidden sm:inline text-xs text-teal-200 font-semibold">Unit 6</span>
+            </div>
+            <h1 class="font-display text-base sm:text-lg font-extrabold leading-tight tracking-wide group-hover:text-amber-200 transition">Lifestyles Quest</h1>
+          </div>
+        </button>
+      </div>
+
+      <!-- Score & Streak HUD -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button onclick="navigateTo('home')" class="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-bold transition">
+          <i class="fa-solid fa-map-location-dot text-amber-300"></i> Quest Map
+        </button>
+        <div class="flex items-center gap-1.5 bg-black/25 px-3 py-1.5 rounded-xl border border-amber-400/40" title="Current Streak">
+          <i class="fa-solid fa-fire text-orange-400"></i>
+          <span id="streakDisplay" class="font-extrabold text-sm">0</span>
+        </div>
+        <div class="flex items-center gap-1.5 bg-amber-400 text-teal-950 px-3 py-1.5 rounded-xl font-extrabold text-sm shadow">
+          <i class="fa-solid fa-star text-orange-600"></i>
+          <span id="xpDisplay">0</span> <span class="hidden sm:inline text-xs">XP</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <div class="flex-1 max-w-7xl w-full mx-auto flex relative">
+
+    <!-- Mobile Drawer Backdrop -->
+    <div id="sidebarBackdrop" onclick="toggleMobileSidebar(false)" class="fixed inset-0 bg-black/50 z-40 hidden lg:hidden backdrop-blur-xs"></div>
+
+    <!-- Free-Choice Navigation Sidebar -->
+    <aside id="sidebarDrawer" class="fixed lg:sticky top-16 left-0 z-40 h-[calc(100vh-4rem)] w-72 sm:w-80 bg-white/95 backdrop-blur border-r border-teal-200/80 shadow-xl lg:shadow-none transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-out flex flex-col shrink-0">
+      <div class="p-3.5 bg-teal-50/90 border-b border-teal-200 flex items-center justify-between">
+        <div>
+          <p class="text-xs font-extrabold uppercase tracking-wider text-teal-800">Free-Choice Menu</p>
+          <p class="text-[11px] text-teal-700">Jump to any part in any order!</p>
+        </div>
+        <button onclick="toggleMobileSidebar(false)" class="lg:hidden p-2 text-gray-500 hover:text-orange-600 rounded-lg">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <nav id="sidebarNav" class="flex-1 overflow-y-auto p-3 space-y-2">
+        <!-- Populated dynamically -->
+      </nav>
+
+      <div class="p-3 border-t border-teal-200 bg-teal-50/60 flex items-center justify-between gap-2">
+        <div class="text-xs text-gray-600">
+          Mastered: <span id="totalCompletedBadge" class="font-extrabold text-teal-700">0/0</span>
+        </div>
+        <button onclick="confirmResetProgress()" class="text-xs font-bold text-rose-600 hover:text-rose-800 px-2.5 py-1.5 rounded-lg hover:bg-rose-50 transition">
+          <i class="fa-solid fa-rotate-left mr-1"></i>Reset
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Dynamic Content Viewport -->
+    <main id="mainContent" class="flex-1 min-w-0 p-3 sm:p-6 lg:p-8 pb-24">
+      <!-- Rendered dynamically -->
+    </main>
+  </div>
+
+  <!-- Confirmation Modal -->
+  <div id="customModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-4 backdrop-blur-xs">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border-2 border-teal-300 animate-pop">
+      <div class="flex items-center gap-3 mb-3">
+        <div class="w-10 h-10 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center text-lg">
+          <i class="fa-solid fa-triangle-exclamation"></i>
+        </div>
+        <h3 class="text-lg font-extrabold text-gray-900">Reset All Unit 6 Progress?</h3>
+      </div>
+      <p class="text-sm text-gray-600 mb-5">This will clear your earned XP, streak, and saved answers across all Unit 6 exercises.</p>
+      <div class="flex justify-end gap-2.5">
+        <button onclick="closeModal()" class="px-4 py-2 rounded-xl font-bold text-sm bg-gray-100 hover:bg-gray-200 text-gray-700 transition">Cancel</button>
+        <button id="modalConfirmBtn" class="px-4 py-2 rounded-xl font-bold text-sm bg-rose-600 hover:bg-rose-700 text-white shadow transition">Confirm Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Feedback Toast -->
+  <div id="toastBanner" class="fixed bottom-5 right-5 z-50 pointer-events-none transform translate-y-20 opacity-0 transition-all duration-300">
+    <div id="toastInner" class="px-4 py-3 rounded-2xl shadow-xl font-extrabold text-sm flex items-center gap-2.5 text-white bg-teal-600">
+      <i id="toastIcon" class="fa-solid fa-circle-check text-lg"></i>
+      <span id="toastText">Great job! +10 XP</span>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. COMPLETE WORKSHEET DATA — GRADE 8 UNIT 6: LIFESTYLES
+    // =========================================================================
+
+    const THEORY_DATA = {
+      vocabulary: [
+        { word: "style", type: "(n)", ipa: "/staɪl/", meaning: "lối, phong cách" },
+        { word: "lifestyle", type: "(n)", ipa: "/ˈlaɪfstaɪl/", meaning: "lối sống" },
+        { word: "greet", type: "(v)", ipa: "/ɡriːt/", meaning: "chào, chào hỏi" },
+        { word: "greeting", type: "(n)", ipa: "/ˈɡriːtɪŋ/", meaning: "lời chào" },
+        { word: "title", type: "(n)", ipa: "/ˈtaɪtl/", meaning: "tước vị, danh hiệu" },
+        { word: "different", type: "(adj)", ipa: "/ˈdɪfrənt/", meaning: "khác nhau" },
+        { word: "difference", type: "(n)", ipa: "/ˈdɪfrəns/", meaning: "sự khác nhau" },
+        { word: "street", type: "(n)", ipa: "/striːt/", meaning: "đường phố" },
+        { word: "street food", type: "(n phr)", ipa: "/ˈstriːt fuːd/", meaning: "thức ăn đường phố" },
+        { word: "practice", type: "(n)", ipa: "/ˈpræktɪs/", meaning: "thói quen, thông lệ" },
+        { word: "common", type: "(adj)", ipa: "/ˈkɒmən/", meaning: "thông thường, phổ biến" },
+        { word: "notice", type: "(v)", ipa: "/ˈnəʊtɪs/", meaning: "chú ý, nhận thấy" },
+        { word: "habit", type: "(n)", ipa: "/ˈhæbɪt/", meaning: "thói quen" },
+        { word: "in the habit of", type: "(phr)", ipa: "/ɪn ðə ˈhæbɪt əv/", meaning: "có thói quen làm gì (+ V-ing)" },
+        { word: "hurry", type: "(v, n)", ipa: "/ˈhʌri/", meaning: "vội vàng, sự vội vàng" },
+        { word: "in a hurry", type: "(phr)", ipa: "/ɪn ə ˈhʌri/", meaning: "đang vội" },
+        { word: "serve", type: "(v)", ipa: "/sɜːv/", meaning: "phục vụ" },
+        { word: "waiter", type: "(n)", ipa: "/ˈweɪtə(r)/", meaning: "người phục vụ" },
+        { word: "diet", type: "(n)", ipa: "/ˈdaɪət/", meaning: "chế độ ăn, sự ăn kiêng" },
+        { word: "balanced diet", type: "(n phr)", ipa: "/ˈbælənst ˈdaɪət/", meaning: "chế độ ăn cân bằng" },
+        { word: "dogsled", type: "(n)", ipa: "/ˈdɒɡsled/", meaning: "xe trượt tuyết chó kéo" },
+        { word: "musher", type: "(n)", ipa: "/ˈmʌʃər/", meaning: "người điều khiển xe trượt tuyết chó kéo" },
+        { word: "craft", type: "(n)", ipa: "/krɑːft/", meaning: "thủ công, nghề thủ công" },
+        { word: "making crafts", type: "(n phr)", ipa: "/ˈmeɪkɪŋ krɑːfts/", meaning: "làm đồ thủ công" },
+        { word: "native", type: "(adj)", ipa: "/ˈneɪtɪv/", meaning: "thuộc địa phương, bản địa" },
+        { word: "native art", type: "(n phr)", ipa: "/ˈneɪtɪv ɑːrt/", meaning: "nghệ thuật bản địa" },
+        { word: "tribe", type: "(n)", ipa: "/traɪb/", meaning: "bộ lạc, bộ tộc" },
+        { word: "tribal", type: "(adj)", ipa: "/ˈtraɪbl/", meaning: "thuộc bộ lạc" },
+        { word: "tribal dance", type: "(n phr)", ipa: "/ˈtraɪbl dɑːns/", meaning: "vũ điệu dân tộc" },
+        { word: "igloo", type: "(n)", ipa: "/ˈɪɡluː/", meaning: "lều tuyết" },
+        { word: "nomadic", type: "(adj)", ipa: "/nəʊˈmædɪk/", meaning: "du mục" },
+        { word: "nomad", type: "(n)", ipa: "/ˈnəʊmæd/", meaning: "dân du mục" },
+        { word: "interact", type: "(v)", ipa: "/ˌɪntərˈækt/", meaning: "tương tác" },
+        { word: "interaction", type: "(n)", ipa: "/ˌɪntərˈækʃn/", meaning: "sự tương tác" },
+        { word: "independent", type: "(adj)", ipa: "/ˌɪndɪˈpendənt/", meaning: "độc lập" },
+        { word: "online", type: "(adj, adv)", ipa: "/ˌɒnˈlaɪn/", meaning: "trực tuyến" },
+        { word: "online learning", type: "(n phr)", ipa: "/ˌɒnˈlaɪn ˈlɜːrnɪŋ/", meaning: "việc học trực tuyến" },
+        { word: "experience", type: "(v, n)", ipa: "/ɪkˈspɪəriəns/", meaning: "trải nghiệm, kinh nghiệm" }
+      ],
+      wordForms: [
+        { verb: "experience", noun: "experience", adj: "experienced / experiential", adv: "—" },
+        { verb: "depend", noun: "independence / dependant / dependence", adj: "independent / dependent", adv: "independently" },
+        { verb: "maintain", noun: "maintenance", adj: "—", adv: "—" },
+        { verb: "interact", noun: "interaction", adj: "interactive", adv: "interactively" },
+        { verb: "—", noun: "nomad", adj: "nomadic", adv: "—" },
+        { verb: "revive", noun: "revival / revivalism / revivalist", adj: "—", adv: "—" }
+      ]
+    };
+
+    // PART II-A: PHONETICS (/br/ vs /pr/)
+    const PHONETICS_EX1 = [
+      { id: 1, word: "April", ans: "pr", ipa: "/ˈeɪprəl/" },
+      { id: 2, word: "prize", ans: "pr", ipa: "/praɪz/" },
+      { id: 3, word: "professor", ans: "pr", ipa: "/prəˈfesər/" },
+      { id: 4, word: "precious", ans: "pr", ipa: "/ˈpreʃəs/" },
+      { id: 5, word: "broom", ans: "br", ipa: "/bruːm/" },
+      { id: 6, word: "present", ans: "pr", ipa: "/ˈpreznt/" },
+      { id: 7, word: "print", ans: "pr", ipa: "/prɪnt/" },
+      { id: 8, word: "break", ans: "br", ipa: "/breɪk/" },
+      { id: 9, word: "branch", ans: "br", ipa: "/brɑːntʃ/" },
+      { id: 10, word: "prince", ans: "pr", ipa: "/prɪns/" },
+      { id: 11, word: "bridge", ans: "br", ipa: "/brɪdʒ/" },
+      { id: 12, word: "problem", ans: "pr", ipa: "/ˈprɒbləm/" },
+      { id: 13, word: "footprints", ans: "pr", ipa: "/ˈfʊtprɪnts/" },
+      { id: 14, word: "toothbrush", ans: "br", ipa: "/ˈtuːθbrʌʃ/" },
+      { id: 15, word: "pretty", ans: "pr", ipa: "/ˈprɪti/" },
+      { id: 16, word: "pray", ans: "pr", ipa: "/preɪ/" },
+      { id: 17, word: "bread", ans: "br", ipa: "/bred/" },
+      { id: 18, word: "brick", ans: "br", ipa: "/brɪk/" },
+      { id: 19, word: "bride", ans: "br", ipa: "/braɪd/" },
+      { id: 20, word: "bright", ans: "br", ipa: "/braɪt/" }
+    ];
+
+    const PHONETICS_EX2 = [
+      { id: 1, text: "Gold and silver are precious metals.", targets: [{ word: "precious", sound: "pr" }], exp: "'precious' /ˈpreʃəs/ chứa cụm phụ âm /pr/ (gạch chân đôi)." },
+      { id: 2, text: "The bank has many branches all over the country.", targets: [{ word: "branches", sound: "br" }], exp: "'branches' /ˈbrɑːntʃɪz/ chứa cụm phụ âm /br/ (gạch chân đơn)." },
+      { id: 3, text: "He never talks about his private life with anybody at work.", targets: [{ word: "private", sound: "pr" }], exp: "'private' /ˈpraɪvət/ chứa cụm phụ âm /pr/ (gạch chân đôi)." },
+      { id: 4, text: "How many brothers and sisters do you have?", targets: [{ word: "brothers", sound: "br" }], exp: "'brothers' /ˈbrʌðəz/ chứa cụm phụ âm /br/ (gạch chân đơn)." },
+      { id: 5, text: "The new television series was an expensive project.", targets: [{ word: "project", sound: "pr" }], exp: "'project' /ˈprɒdʒekt/ chứa cụm phụ âm /pr/ (gạch chân đôi)." },
+      { id: 6, text: "I spend two hours every day browsing the Web.", targets: [{ word: "browsing", sound: "br" }], exp: "'browsing' /ˈbraʊzɪŋ/ chứa cụm phụ âm /br/ (gạch chân đơn)." },
+      { id: 7, text: "She'll teach us how to play English pronunciation games.", targets: [{ word: "pronunciation", sound: "pr" }], exp: "'pronunciation' /prəˌnʌnsiˈeɪʃn/ chứa cụm phụ âm /pr/ (gạch chân đôi)." },
+      { id: 8, text: "I have some bread and a glass of milk for breakfast.", targets: [{ word: "bread", sound: "br" }, { word: "breakfast", sound: "br" }], exp: "Cả hai từ 'bread' /bred/ và 'breakfast' /ˈbrekfəst/ đều chứa cụm /br/ (gạch chân đơn)." }
+    ];
+
+    const PHONETICS_EX3 = [
+      { id: 1, options: ["<u>br</u>eakfast", "<u>br</u>ief", "<u>br</u>ight", "clim<u>b</u>"], ans: 3, exp: "D. climb /klaɪm/ ('b' là âm câm), các từ còn lại phát âm là /br/." },
+      { id: 2, options: ["<u>p</u>ractice", "cu<u>p</u>board", "<u>p</u>ray", "<u>p</u>lan"], ans: 1, exp: "B. cupboard /ˈkʌbəd/ ('p' là âm câm), các từ còn lại phát âm là /p/." },
+      { id: 3, options: ["ex<u>pr</u>ess", "<u>pr</u>ecious", "<u>pr</u>esent", "cele<u>br</u>ate"], ans: 3, exp: "D. celebrate /ˈselɪbreɪt/ (/br/), các từ còn lại phát âm là /pr/." },
+      { id: 4, options: ["gr<u>ee</u>t", "w<u>ea</u>ve", "<u>ea</u>ch", "h<u>ea</u>d"], ans: 3, exp: "D. head /hed/ (/e/), các từ còn lại phát âm là /iː/: greet /ɡriːt/, weave /wiːv/, each /iːtʃ/." },
+      { id: 5, options: ["s<u>i</u>mple", "pract<u>i</u>ce", "tr<u>i</u>bal", "br<u>i</u>dge"], ans: 2, exp: "C. tribal /ˈtraɪbl/ (/aɪ/), các từ còn lại phát âm là /ɪ/: simple /ˈsɪmpl/, practice /ˈpræktɪs/, bridge /brɪdʒ/." },
+      { id: 6, options: ["<u>a</u>dult", "<u>a</u>rtisan", "<u>a</u>void", "<u>a</u>live"], ans: 1, exp: "B. artisan /ˈɑːtɪzæn/ (/ɑː/), các từ còn lại phát âm là /ə/: adult /əˈdʌlt/, avoid /əˈvɔɪd/, alive /əˈlaɪv/." },
+      { id: 7, options: ["b<u>a</u>lance", "b<u>a</u>se", "<u>a</u>rtisan", "pr<u>a</u>ctice"], ans: 1, exp: "B. base /beɪs/ (/eɪ/), các từ còn lại phát âm là /æ/: balance /ˈbæləns/, artisan /ˈɑːtɪzæn/, practice /ˈpræktɪs/." },
+      { id: 8, options: ["h<u>o</u>ld", "impr<u>o</u>ve", "n<u>o</u>mad", "n<u>o</u>tice"], ans: 1, exp: "B. improve /ɪmˈpruːv/ (/uː/), các từ còn lại phát âm là /əʊ/: hold /həʊld/, nomad /ˈnəʊmæd/, notice /ˈnəʊtɪs/." },
+      { id: 9, options: ["pr<u>e</u>cious", "s<u>e</u>rve", "t<u>e</u>chnology", "r<u>e</u>sident"], ans: 1, exp: "B. serve /sɜːv/ (/ɜː/), các từ còn lại phát âm là /e/: precious /ˈpreʃəs/, technology /tekˈnɒlədʒi/, resident /ˈrezɪdənt/." },
+      { id: 10, options: ["d<u>i</u>et", "fur<u>i</u>ous", "art<u>i</u>san", "greet<u>i</u>ng"], ans: 0, exp: "A. diet /ˈdaɪət/ (/aɪ/), các từ còn lại phát âm là /ɪ/: furious /ˈfjʊəriəs/, artisan /ˈɑːtɪzæn/, greeting /ˈɡriːtɪŋ/." }
+    ];
+
+    const PHONETICS_EX4 = [
+      { id: 1, options: ["famous", "common", "staple", "avoid"], ans: 3, exp: "D. a'void (trọng âm 2). Các từ còn lại trọng âm 1: 'famous, 'common, 'staple." },
+      { id: 2, options: ["occasion", "disagree", "tradition", "expensive"], ans: 1, exp: "B. disa'gree (trọng âm 3). Các từ còn lại trọng âm 2: oc'casion, tra'dition, ex'pensive." },
+      { id: 3, options: ["harmful", "maintain", "lifestyle", "freedom"], ans: 1, exp: "B. main'tain (trọng âm 2). Các từ còn lại trọng âm 1: 'harmful, 'lifestyle, 'freedom." },
+      { id: 4, options: ["healthy", "hurry", "online", "modern"], ans: 2, exp: "C. on'line (trọng âm 2). Các từ còn lại trọng âm 1: 'healthy, 'hurry, 'modern." },
+      { id: 5, options: ["improve", "habit", "native", "famous"], ans: 0, exp: "A. im'prove (trọng âm 2). Các từ còn lại trọng âm 1: 'habit, 'native, 'famous." },
+      { id: 6, options: ["balance", "common", "cuisine", "diet"], ans: 2, exp: "C. cui'sine (trọng âm 2). Các từ còn lại trọng âm 1: 'balance, 'common, 'diet." },
+      { id: 7, options: ["online", "offline", "musher", "igloo"], ans: 0, exp: "A. on'line (trọng âm 2). Các từ còn lại trọng âm 1: 'offline, 'musher, 'igloo." },
+      { id: 8, options: ["experience", "enhance", "maintain", "general"], ans: 3, exp: "D. 'general (trọng âm 1). Các từ còn lại trọng âm 2: ex'perience, en'hance, main'tain." },
+      { id: 9, options: ["independent", "interaction", "technology", "dedication"], ans: 2, exp: "C. tech'nology (trọng âm 2). Các từ còn lại trọng âm 3: inde'pendent, inter'action, dedi'cation." },
+      { id: 10, options: ["hurry", "improve", "lifestyle", "mealtime"], ans: 1, exp: "B. im'prove (trọng âm 2). Các từ còn lại trọng âm 1: 'hurry, 'lifestyle, 'mealtime." }
+    ];
+
+    // PART II-B: VOCABULARY & GRAMMAR
+    const VOCAB_EX1 = {
+      prompts: [
+        { id: 1, word: "style", ans: "C", exp: "1-C: style (phong cách, lối) = a particular way of doing something." },
+        { id: 2, word: "musher", ans: "A", exp: "2-A: musher = a person who drives a dogsled." },
+        { id: 3, word: "nomad", ans: "B", exp: "3-B: nomad (dân du mục) = a person who moves from place to place rather than living in one place." },
+        { id: 4, word: "habit", ans: "F", exp: "4-F: habit (thói quen) = something that you do often and regularly." },
+        { id: 5, word: "native art", ans: "D", exp: "5-D: native art (nghệ thuật bản địa) = the art of local people." },
+        { id: 6, word: "Making crafts", ans: "E", exp: "6-E: Making crafts (làm đồ thủ công) = making things with one's hands." }
+      ],
+      defs: {
+        A: "a person who drives a dogsled",
+        B: "a person who moves from place to place rather than living in one place",
+        C: "a particular way of doing something",
+        D: "the art of local people",
+        E: "making things with one’s hands",
+        F: "something that you do often and regularly"
+      }
+    };
+
+    const VOCAB_EX2 = [
+      { id: 1, q: "Another programme takes families for a _______ adventure in the surrounding woods.", opts: ["dogsled", "diet", "habit", "street"], ans: 0, exp: "dogsled adventure: chuyến phiêu lưu bằng xe trượt tuyết chó kéo." },
+      { id: 2, q: "We need to find some other _______ of transportation.", opts: ["means", "styles", "cuisines", "leisure"], ans: 0, exp: "means of transportation: phương tiện giao thông." },
+      { id: 3, q: "It's a simple _______ to prepare, consisting mainly of rice and vegetables.", opts: ["waiter", "street", "dish", "title"], ans: 2, exp: "dish (món ăn): một món ăn đơn giản dễ chuẩn bị." },
+      { id: 4, q: "The hotel restaurant is known for its excellent French _______.", opts: ["craft", "cuisine", "musher", "dogsled"], ans: 1, exp: "French cuisine (ẩm thực Pháp)." },
+      { id: 5, q: "The 1,100-mile race from Anchorage to Nome allows _______ to drop injured, sick or tired dogs.", opts: ["tribes", "mushers", "waiters", "cuisines"], ans: 1, exp: "mushers: những người điều khiển xe trượt tuyết chó kéo." },
+      { id: 6, q: "They share a(n) _______ interest in photography.", opts: ["common", "nomadic", "different", "independent"], ans: 0, exp: "common interest (sở thích chung)." },
+      { id: 7, q: "We enjoyed a(n) _______ picnic lunch on the lawn.", opts: ["different", "alive", "leisurely", "unique"], ans: 2, exp: "leisurely (thư thái, nhàn nhã)." },
+      { id: 8, q: "I don’t eat much for lunch — just a(n) _______ snack.", opts: ["light", "nomadic", "best-known", "balanced"], ans: 0, exp: "light snack (bữa ăn nhẹ)." },
+      { id: 9, q: "The Aborigines are the _______ inhabitants of Australia.", opts: ["unusual", "unique", "traditional", "native"], ans: 3, exp: "native inhabitants (cư dân bản địa)." },
+      { id: 10, q: "The city _______ seems to suit her — she's certainly looking very well.", opts: ["practice", "hurry", "lifestyle", "title"], ans: 2, exp: "city lifestyle (lối sống thành thị)." },
+      { id: 11, q: "“Ms” was meant to be a _______ that says nothing about a woman's marital status, unlike “Mrs” and “Miss”.", opts: ["title", "diet", "waiter", "leisure"], ans: 0, exp: "title (danh xưng, tước vị)." },
+      { id: 12, q: "What do you often do in your _______ time?", opts: ["hurry", "title", "dogsled", "leisure"], ans: 3, exp: "leisure time (thời gian rảnh rỗi)." },
+      { id: 13, q: "People should avoid the _______ of dumping waste into the sea.", opts: ["cuisine", "craft", "practice", "mean"], ans: 2, exp: "practice (thói quen, thông lệ)." },
+      { id: 14, q: "They learned the _______ of weaving.", opts: ["waiter", "igloo", "craft", "tribe"], ans: 2, exp: "craft of weaving (nghề thủ công dệt vải)." },
+      { id: 15, q: "They try to keep many traditions _______.", opts: ["alive", "leisurely", "nomadic", "common"], ans: 0, exp: "keep traditions alive (giữ cho truyền thống tiếp tục tồn tại)." },
+      { id: 16, q: "I can recognize your handwriting anywhere — it's _______.", opts: ["alive", "traditional", "unique", "light"], ans: 2, exp: "unique (độc đáo, riêng biệt)." },
+      { id: 17, q: "The novel was written by the _______ local writer.", opts: ["balanced", "best-known", "leisurely", "unique"], ans: 1, exp: "best-known (nổi tiếng nhất)." },
+      { id: 18, q: "A(n) _______ diet is essential for healthy growth.", opts: ["common", "balanced", "light", "different"], ans: 1, exp: "balanced diet (chế độ ăn cân bằng)." },
+      { id: 19, q: "The local people still use _______ farming methods which have been used for hundreds of years.", opts: ["traditional", "unique", "unusual", "best-known"], ans: 0, exp: "traditional farming methods (phương pháp canh tác truyền thống)." },
+      { id: 20, q: "She didn't notice anything _______ about Susan's behavior.", opts: ["unusual", "common", "native", "leisurely"], ans: 0, exp: "anything unusual (điều gì bất thường)." },
+      { id: 21, q: "She was given the _______ of Employee of the Month for her hard work.", opts: ["prince", "name", "title", "price"], ans: 2, exp: "title of Employee of the Month (danh hiệu Nhân viên của tháng)." },
+      { id: 22, q: "_______ learning has become increasingly popular since the COVID-19 outbreak.", opts: ["Face-to-face", "Online", "Society", "Sore"], ans: 1, exp: "Online learning (học trực tuyến)." },
+      { id: 23, q: "Children are _______ on their parents for care and support.", opts: ["dependent", "depend", "independence", "dependence"], ans: 0, exp: "be dependent on sb: phụ thuộc vào ai." },
+      { id: 24, q: "The children had fun _______ crafts at the art class.", opts: ["making", "interacting", "serving", "maintaining"], ans: 0, exp: "make crafts: làm đồ thủ công." },
+      { id: 25, q: "The car pulled _______ the roadside.", opts: ["in", "to", "at", "on"], ans: 1, exp: "pull to the roadside: tấp vào lề đường." },
+      { id: 26, q: "They had no means _______ communication.", opts: ["to", "of", "against", "at"], ans: 1, exp: "means of communication: phương tiện liên lạc." },
+      { id: 27, q: "He became internationally famous _______ his novels.", opts: ["on", "for", "at", "up"], ans: 1, exp: "be famous for sth: nổi tiếng về điều gì." },
+      { id: 28, q: "Why don't you come _______ to Nha Trang in the summer?", opts: ["form", "to", "over", "at"], ans: 2, exp: "come over to: ghé thăm, tới chơi." },
+      { id: 29, q: "Many of her pictures hang _______ the National Gallery.", opts: ["in", "on", "of", "for"], ans: 0, exp: "hang in the gallery: được treo trong phòng trưng bày." },
+      { id: 30, q: "- “Here’s my phone number.” – “Thanks. I’ll give you a call if I _____ some help tomorrow.”", opts: ["will need", "need", "would need", "needed"], ans: 1, exp: "Câu điều kiện loại 1: mệnh đề If chia thì hiện tại đơn -> need." },
+      { id: 31, q: "The patient will not recover unless he _______ an operation.", opts: ["had undergone", "would undergo", "undergoes", "was undergoing"], ans: 2, exp: "Unless + S + V(s/es) (câu điều kiện loại 1) -> undergoes." },
+      { id: 32, q: "If it _______ convenient, let’s go out for dinner tonight.", opts: ["be", "is", "was", "were"], ans: 1, exp: "Điều kiện có thật ở hiện tại -> is." },
+      { id: 33, q: "If we meet at 9:00, we ___________ plenty of time to talk.", opts: ["have", "is having", "will have", "had"], ans: 2, exp: "Câu điều kiện loại 1: mệnh đề chính dùng thì tương lai đơn -> will have." },
+      { id: 34, q: "If you learn online, you will find it difficult ___________.", opts: ["concentrated", "concentrating", "concentrate", "to concentrate"], ans: 3, exp: "Cấu trúc: find it + adj + to V -> to concentrate." },
+      { id: 35, q: "Linh and Quan have similar ___________ about online learning.", opts: ["problem", "ideas", "idea", "ideal"], ans: 1, exp: "Danh từ đếm được số nhiều sau 'similar' -> ideas." },
+      { id: 36, q: "What do people do to ___________ traditional lifestyles?", opts: ["maintain", "stay", "carry", "serve"], ans: 0, exp: "maintain traditional lifestyles: duy trì lối sống truyền thống." },
+      { id: 37, q: "Thais greet other people by ___________ “sawadee”.", opts: ["bowing", "saying", "practicing", "telling"], ans: 1, exp: "say 'sawadee': nói lời chào 'sawadee'." },
+      { id: 38, q: "What is the ___________ food in your area? - It’s rice.", opts: ["core", "basic", "staple", "key"], ans: 2, exp: "staple food (lương thực chính)." },
+      { id: 39, q: "Many students like studying online because it’s ___________.", opts: ["harmful", "dependent", "convenient", "time-consuming"], ans: 2, exp: "convenient (tiện lợi)." },
+      { id: 40, q: "India has a ___________ range of cuisines.", opts: ["deep", "large", "big", "vast"], ans: 3, exp: "a vast range of: một sự đa dạng rộng lớn." },
+      { id: 41, q: "Sushi comes from ___________.", opts: ["The U.S.", "Japan", "Viet Nam", "Australia"], ans: 1, exp: "Sushi đến từ Nhật Bản (Japan)." },
+      { id: 42, q: "The dogsled is still used as a ___________ of transport in Alaska today.", opts: ["mean", "way", "means", "method"], ans: 2, exp: "a means of transport (một phương tiện giao thông - 'means' vừa là số ít vừa là số nhiều)." },
+      { id: 43, q: "The traditional craft of the villagers is ___________ bamboo baskets.", opts: ["weaving", "knitting", "carving", "moulding"], ans: 0, exp: "weaving bamboo baskets: đan rổ tre." },
+      { id: 44, q: "Sticking out one’s ___________ was a way of greeting in traditional Tibetan culture.", opts: ["lips", "throat", "mouth", "tongue"], ans: 3, exp: "stick out one's tongue: lè lưỡi (cách chào truyền thống ở Tây Tạng)." },
+      { id: 45, q: "Song Hye Kyo comes from South Korea, so her ___________ language is Korean.", opts: ["native", "practical", "modern", "local"], ans: 0, exp: "native language (tiếng mẹ đẻ)." },
+      { id: 46, q: "___________ hands is probably the most common way of greeting around the world.", opts: ["Shook", "Shakes", "Shaking", "Shake"], ans: 2, exp: "Danh động từ làm chủ ngữ -> Shaking hands (việc bắt tay)." },
+      { id: 47, q: "Buying street food is a common ___________ in our country.", opts: ["kind", "practice", "mode", "type"], ans: 1, exp: "common practice (thói quen/thông lệ phổ biến)." },
+      { id: 48, q: "Are there any ___________ of modern technology on lifestyles?", opts: ["ways", "sides", "impact", "impacts"], ans: 3, exp: "Sau 'Are there any' cần danh từ số nhiều -> impacts (tác động)." },
+      { id: 49, q: "Will online learning ___________ our IT skills? - Yes, it will.", opts: ["improve", "improves", "improving", "improved"], ans: 0, exp: "Sau 'Will + S' dùng động từ nguyên thể -> improve." },
+      { id: 50, q: "If I have enough money, I ____________ a new smartphone.", opts: ["will buy", "buy", "to buy", "buying"], ans: 0, exp: "Câu điều kiện loại 1 -> will buy." },
+      { id: 51, q: "I ____________ the party tomorrow.", opts: ["attend", "attends", "will attend", "attending"], ans: 2, exp: "Có dấu hiệu 'tomorrow' -> thì tương lai đơn: will attend." },
+      { id: 52, q: "They ____________ hiking next weekend.", opts: ["goes", "going", "went", "won't go"], ans: 3, exp: "Có dấu hiệu 'next weekend' -> thì tương lai đơn: won't go." },
+      { id: 53, q: "If it rains tomorrow, I ____________ indoors and read a book.", opts: ["stay", "stays", "stayed", "will stay"], ans: 3, exp: "Câu điều kiện loại 1 -> will stay." },
+      { id: 54, q: "This beach looks amazing! I think we _____________ this place!", opts: ["are loving", "are going to love", "will love"], ans: 2, exp: "Sau 'I think' đưa ra dự đoán tương lai -> will love." },
+      { id: 55, q: "I _____________ you to the airport tomorrow if you need someone to give you a lift.", opts: ["take", "am taking", "will take", "took"], ans: 2, exp: "Câu điều kiện loại 1 (lời đề nghị giúp đỡ) -> will take." },
+      { id: 56, q: "My plane _____________ at Manchester airport at 8 p.m tomorrow evening.", opts: ["lands", "will land", "is landing", "landed"], ans: 0, exp: "Lịch trình tàu xe/máy bay cố định dùng thì hiện tại đơn -> lands." },
+      { id: 57, q: "We have some ideas for what we want to do while we are here in Scotland. If the weather is nice, we _____________ a mountain on one of the days.", opts: ["climb", "are climbing", "are going to climb", "will climb"], ans: 3, exp: "Câu điều kiện loại 1 (mệnh đề If hiện tại đơn -> mệnh đề chính tương lai đơn) -> will climb." },
+      { id: 58, q: "What shall I do today? I think I _____________ to the beach while the Sun is out!", opts: ["go", "am going", "will go", "went"], ans: 2, exp: "Quyết định tức thời tại thời điểm nói ('I think I...') -> will go." },
+      { id: 59, q: "I'm sorry but I cannot come to the meal tonight. I _____________ work at 8 p.m. tonight, so I _____________ arrive at the restaurant on time!", opts: ["finish – will not be able to", "will finish – will be", "finishes – will can", "finished – will be can"], ans: 0, exp: "Lịch làm việc cố định ('finish' hiện tại đơn) và khả năng tương lai ('will not be able to')." },
+      { id: 60, q: "If you tell me your secret, I promise I _____________ anyone!", opts: ["am not telling", "doesn’t tell", "won't tell", "am telling"], ans: 2, exp: "Lời hứa ('I promise...') dùng tương lai đơn -> won't tell." }
+    ];
+
+    const VOCAB_EX3 = {
+      bank: ["notice", "weave", "press", "hug", "bow", "greet", "maintain", "shake", "serve", "stick"],
+      items: [
+        { id: 1, before: "The teacher ", after: " each child with a friendly 'Hello'.", ans: ["greeted", "greets"], exp: "greeted (hoặc greets): chào hỏi mỗi em nhỏ bằng câu 'Hello' thân thiện." },
+        { id: 2, before: "He ", after: " low to the assembled crowd.", ans: ["bowed"], exp: "bowed low: cúi chào thấp trước đám đông." },
+        { id: 3, before: "The Prince was photographed ", after: " hands with the fire fighters.", ans: ["shaking"], exp: "be photographed + V-ing: được chụp ảnh đang bắt tay (shaking hands)." },
+        { id: 4, before: "There was a handkerchief ", after: " out of his jacket pocket.", ans: ["sticking"], exp: "sticking out: thò ra khỏi túi áo khoác." },
+        { id: 5, before: "Mary waved at the man but he didn't seem to ", after: ".", ans: ["notice"], exp: "Sau 'seem to + Vo' -> notice (để ý, nhận thấy)." },
+        { id: 6, before: "They ", after: " each other when they met at the station.", ans: ["hugged"], exp: "hugged (thì quá khứ đơn đồng bộ với 'met'): họ ôm nhau khi gặp ở nhà ga." },
+        { id: 7, before: "She ", after: " her face against the window.", ans: ["pressed"], exp: "pressed: áp mặt vào cửa sổ." },
+        { id: 8, before: "They ", after: " delicious food in the cafeteria.", ans: ["serve", "served"], exp: "serve (phục vụ): họ phục vụ đồ ăn ngon ở căng tin." },
+        { id: 9, before: "It takes great skill to ", after: " a basket out of rushes.", ans: ["weave"], exp: "Sau 'to + Vo' -> weave (đan giỏ)." },
+        { id: 10, before: "Despite living in different countries, the two families have ", after: " close links.", ans: ["maintained"], exp: "Sau 'have + V3/ed' (hiện tại hoàn thành) -> maintained (duy trì mối liên hệ chặt chẽ)." }
+      ]
+    };
+
+    const VOCAB_EX4 = [
+      { id: 1, q: "<u>Online</u> learning has become increasingly popular due to the pandemic.", opts: ["Offline", "Face-to-face", "Virtual", "Good"], ans: 2, exp: "Online (trực tuyến) ≈ Virtual (ảo/trực tuyến)." },
+      { id: 2, q: "My boss was <u>furious</u> when I accidentally deleted the important files.", opts: ["extremely sad", "extremely happy", "extremely well", "extremely angry"], ans: 3, exp: "furious (giận dữ điên tiết) ≈ extremely angry." },
+      { id: 3, q: "Our actions can have a significant <u>impact</u> on the environment.", opts: ["effect", "ignore", "weakness", "donation"], ans: 0, exp: "impact (tác động, ảnh hưởng) ≈ effect." },
+      { id: 4, q: "There are many sports that you can enjoy, <u>for example</u>, swimming, tennis, and basketball.", opts: ["such as", "like", "as", "instance"], ans: 0, exp: "for example (ví dụ như) ≈ such as." },
+      { id: 5, q: "Please <u>turn on</u> the lights so that I can see what I'm doing.", opts: ["put on", "take on", "switch on", "carry on"], ans: 2, exp: "turn on (bật đèn) ≈ switch on." }
+    ];
+
+    const VOCAB_EX5 = [
+      { id: 1, q: "My grandmother is <u>fond of</u> gardening and spends most of her time tending to her plants.", opts: ["keen on", "into", "bored with", "a fan of"], ans: 2, exp: "fond of (thích thú) >< bored with (chán ngán)." },
+      { id: 2, q: "Walking is a <u>common</u> form of exercise that many people enjoy.", opts: ["unhealthy", "unpopular", "unable", "unusual"], ans: 3, exp: "common (phổ biến, thông thường) >< unusual (khác thường, hiếm gặp)." },
+      { id: 3, q: "I prefer to have a <u>light</u> breakfast in the morning, like a bowl of cereal or a piece of toast.", opts: ["small", "dark", "normal", "big"], ans: 3, exp: "light breakfast (bữa sáng nhẹ) >< big breakfast (bữa sáng thịnh soạn/nhiều)." },
+      { id: 4, q: "I usually prefer to go <u>offline</u> during the weekend to spend more time with my family.", opts: ["face-to-face", "online", "by", "after"], ans: 1, exp: "offline (ngoại tuyến) >< online (trực tuyến)." },
+      { id: 5, q: "The Grand Canyon is a <u>vast</u> and stunning natural wonder that attracts millions of visitors each year.", opts: ["infinite", "great", "wide", "limited"], ans: 3, exp: "vast (rộng lớn, bao la) >< limited (hạn hẹp, giới hạn)." }
+    ];
+
+    const VOCAB_EX6 = [
+      { id: 1, before: "I had a great ", after: " skydiving for the first time last weekend.", cue: "(experiential)", ans: ["experience"], exp: "Sau mạo từ 'a' + tính từ 'great' cần danh từ -> experience (trải nghiệm)." },
+      { id: 2, before: "After finishing college, I moved to a new city and learned to be more ", after: ", managing my own budget and making my own decisions.", cue: "(depend)", ans: ["independent"], exp: "Sau 'be more' cần tính từ mang nghĩa tích cực 'tự lập' -> independent." },
+      { id: 3, before: "There is a big ", after: " in the lifestyle of the two countries.", cue: "(different)", ans: ["difference"], exp: "Sau 'a big' cần danh từ -> difference (sự khác biệt)." },
+      { id: 4, before: "She waved a friendly ", after: ".", cue: "(greet)", ans: ["greeting"], exp: "Sau 'a friendly' cần danh từ -> greeting (lời chào)." },
+      { id: 5, before: "It’s important to ", after: " a healthy lifestyle by exercising regularly and eating a balanced diet.", cue: "(maintenance)", ans: ["maintain"], exp: "Cấu trúc 'It's important to + Vo' -> maintain (duy trì)." },
+      { id: 6, before: "Some cultures have a tradition of leading a ", after: " lifestyle, moving from place to place to find food and water sources.", cue: "(nomad)", ans: ["nomadic"], exp: "Trước danh từ 'lifestyle' cần tính từ -> nomadic (du mục)." },
+      { id: 7, before: "The Tuareg are the largest ", after: " of nomads in the desert.", cue: "(tribal)", ans: ["tribe"], exp: "Sau 'the largest' cần danh từ -> tribe (bộ lạc)." },
+      { id: 8, before: "She gained extensive ", after: " in management while working in our company.", cue: "(experience)", ans: ["experience"], exp: "Danh từ không đếm được 'kinh nghiệm' -> experience." },
+      { id: 9, before: "The government is planning to ", after: " the old historical sites in the city to attract more tourists and preserve the local heritage.", cue: "(revival)", ans: ["revive"], exp: "Sau 'planning to + Vo' cần động từ -> revive (khôi phục, làm sống lại)." },
+      { id: 10, before: "I am going to visit Da Nang, so can you tell me what the greatest ", after: " in Da Nang are?", cue: "(attract)", ans: ["attractions"], exp: "Động từ tobe là 'are' nên cần danh từ số nhiều -> attractions (điểm thu hút khách du lịch)." },
+      { id: 11, before: "Don’t worry about your travelling because the public transport here is convenient and ", after: ".", cue: "(rely)", ans: ["reliable"], exp: "Song song với tính từ 'convenient' cần tính từ -> reliable (đáng tin cậy)." },
+      { id: 12, before: "Sydney is a metropolitan and ", after: " city so you have a great variety of things and foods from different countries.", cue: "(multiculture)", ans: ["multicultural"], exp: "Trước danh từ 'city' cần tính từ -> multicultural (đa văn hóa)." },
+      { id: 13, before: "He has always valued his ", after: ".", cue: "(independent)", ans: ["independence"], exp: "Sau tính từ sở hữu 'his' cần danh từ -> independence (sự độc lập)." },
+      { id: 14, before: "Language games are usually intended to encourage student ", after: ".", cue: "(interact)", ans: ["interaction"], exp: "Danh từ 'student interaction' (sự tương tác của học sinh)." },
+      { id: 15, before: "My aunt lives in one of the most ", after: " parts in Paris. She is a well-known fashion designer there.", cue: "(fashion)", ans: ["fashionable"], exp: "Sau 'the most' + danh từ 'parts' cần tính từ -> fashionable (thời trang, sành điệu)." }
+    ];
+
+    const VOCAB_EX7 = [
+      { id: 1, before: "We ", after: " an online talk tomorrow.", cue: "(have)", ans: ["will have", "'ll have"], exp: "tomorrow -> thì tương lai đơn: will have." },
+      { id: 2, before: "They ", after: " their first-term exams soon.", cue: "(take)", ans: ["will take", "'ll take"], exp: "soon -> thì tương lai đơn: will take." },
+      { id: 3, before: "Her daughter ", after: " from the University of Architecture in 2024.", cue: "(graduate)", ans: ["will graduate", "'ll graduate"], exp: "Thì tương lai đơn: will graduate." },
+      { id: 4, before: "I think people ", after: " on the Moon in five years.", cue: "(not, live)", ans: ["will not live", "won't live", "won’t live"], exp: "in five years + phủ định -> will not live / won't live." },
+      { id: 5, before: "My brother ", after: " me his old electric bike.", cue: "(give)", ans: ["will give", "'ll give"], exp: "Thì tương lai đơn: will give." },
+      { id: 6, before: "Mai ", after: " a doctor in the future.", cue: "(be)", ans: ["will be", "'ll be"], exp: "in the future -> will be." },
+      { id: 7, before: "My family ", after: " to Phu Quoc Island next week.", cue: "(not, go)", ans: ["will not go", "won't go", "won’t go"], exp: "next week + phủ định -> will not go / won't go." },
+      { id: 8, before: "This machine ", after: " on solar energy.", cue: "(run)", ans: ["will run", "'ll run"], exp: "Thì tương lai đơn: will run." },
+      { id: 9, before: "", after: " the piano at their wedding party?", cue: "(Nga, play)", ans: ["Will Nga play"], exp: "Câu nghi vấn tương lai đơn: Will + S + Vo -> Will Nga play." },
+      { id: 10, before: "", after: " his car to work?", cue: "(he, drive)", ans: ["Will he drive"], exp: "Câu nghi vấn tương lai đơn: Will + S + Vo -> Will he drive." }
+    ];
+
+    const VOCAB_EX8 = [
+      { id: 1, p1: "If we ", p2: " more, we ", p3: " the Earth.", cue: "(recycle) / (help)", ans1: ["recycle"], ans2: ["will help", "'ll help"], exp: "If + S + V(hiện tại đơn), S + will + Vo -> recycle / will help." },
+      { id: 2, p1: "If you ", p2: " exercise regularly, you ", p3: " healthy.", cue: "(do) / (stay)", ans1: ["do"], ans2: ["will stay", "'ll stay"], exp: "do / will stay." },
+      { id: 3, p1: "If he ", p2: " iced water, he ", p3: " a cough.", cue: "(drink) / (have)", ans1: ["drinks"], ans2: ["will have", "'ll have"], exp: "Chủ ngữ 'he' số ít -> drinks / will have." },
+      { id: 4, p1: "If I ", p2: " money, I ", p3: " a laptop.", cue: "(have) / (buy)", ans1: ["have"], ans2: ["will buy", "'ll buy"], exp: "have / will buy." },
+      { id: 5, p1: "If people ", p2: " by bicycle, there ", p3: " less air pollution.", cue: "(travel) / (be)", ans1: ["travel"], ans2: ["will be", "'ll be"], exp: "travel / will be." },
+      { id: 6, p1: "If she ", p2: " at this time, she ", p3: " a loser.", cue: "(stop) / (be)", ans1: ["stops"], ans2: ["will be", "'ll be"], exp: "Chủ ngữ 'she' số ít -> stops / will be." },
+      { id: 7, p1: "If he ", p2: " harder, I ", p3: " him more.", cue: "(work) / (pay)", ans1: ["works"], ans2: ["will pay", "'ll pay"], exp: "works / will pay." },
+      { id: 8, p1: "If Tom ", p2: " time, he ", p3: " his aunt in District 9.", cue: "(have) / (visit)", ans1: ["has"], ans2: ["will visit", "'ll visit"], exp: "Chủ ngữ 'Tom' số ít -> has / will visit." },
+      { id: 9, p1: "If I ", p2: " the poem by heart, my teacher ", p3: " me.", cue: "(not, learn) / (punish)", ans1: ["do not learn", "don't learn", "don’t learn"], ans2: ["will punish", "'ll punish"], exp: "Phủ định hiện tại đơn 'don't learn' / 'will punish'." },
+      { id: 10, p1: "If Nam ", p2: " to Thailand, he ", p3: " their traditional dances.", cue: "(go) / (watch)", ans1: ["goes"], ans2: ["will watch", "'ll watch"], exp: "Chủ ngữ 'Nam' số ít -> goes / will watch." }
+    ];
+
+    const VOCAB_EX9 = [
+      { id: 1, before: "We will stay at home if it ", opts: ["will rain", "rains"], after: " heavily.", ans: "rains", exp: "Mệnh đề If chia hiện tại đơn -> rains." },
+      { id: 2, before: "You can ", opts: ["see", "will see"], after: " more clearly if you use a flashlight.", ans: "see", exp: "Sau động từ khuyết thiếu 'can' dùng động từ nguyên thể -> see." },
+      { id: 3, before: "The game will start if you ", opts: ["put", "will put"], after: " a coin in the slot.", ans: "put", exp: "Mệnh đề If chia hiện tại đơn -> put." },
+      { id: 4, before: "If he eats too much fried chicken, he ", opts: ["gains", "will gain"], after: " weight.", ans: "will gain", exp: "Mệnh đề chính câu điều kiện loại 1 dùng tương lai đơn -> will gain." },
+      { id: 5, before: "The sea level ", opts: ["rises", "will rise"], after: " if the planet gets hotter.", ans: "will rise", exp: "Mệnh đề chính dùng tương lai đơn -> will rise." },
+      { id: 6, before: "What ", opts: ["happens", "will happen"], after: " if the policemen don't come?", ans: "will happen", exp: "Mệnh đề chính câu điều kiện loại 1 -> will happen." },
+      { id: 7, before: "If she doesn't work hard, she ", opts: ["doesn't get", "won't get"], after: " high salary.", ans: "won't get", exp: "Mệnh đề chính dùng tương lai đơn phủ định -> won't get." },
+      { id: 8, before: "Your car may be stolen if you ", opts: ["leave", "will leave"], after: " it unlocked.", ans: "leave", exp: "Mệnh đề If chia hiện tại đơn -> leave." },
+      { id: 9, before: "You can't study online if you ", opts: ["don't have", "won't have"], after: " Internet.", ans: "don't have", exp: "Mệnh đề If chia hiện tại đơn -> don't have." },
+      { id: 10, before: "There ", opts: ["won't be", "aren't"], after: " any flowers if my sister doesn't take care of them every day.", ans: "won't be", exp: "Mệnh đề chính dùng tương lai đơn -> won't be." }
+    ];
+
+    const VOCAB_EX10 = [
+      { id: 1, before: "I won't cook ", after: " I have to do that.", ans: "unless", exp: "unless (= if ... not): Tôi sẽ không nấu ăn trừ khi tôi bắt buộc phải làm vậy." },
+      { id: 2, before: "He will miss the flight ", after: " the taxi driver drives too slowly.", ans: "if", exp: "if (nếu): Anh ấy sẽ lỡ chuyến bay nếu tài xế lái quá chậm." },
+      { id: 3, before: "People will have more fresh water ", after: " they use water carefully.", ans: "if", exp: "if (nếu): Mọi người sẽ có nhiều nước sạch hơn nếu họ dùng nước tiết kiệm." },
+      { id: 4, before: "It is impossible to save the Earth ", after: " we take action now.", ans: "unless", exp: "unless (trừ khi): Không thể cứu Trái Đất trừ khi chúng ta hành động ngay bây giờ." },
+      { id: 5, before: "We will save thousands of trees ", after: " we don't waste paper.", ans: "if", exp: "if (nếu): Chúng ta sẽ cứu hàng ngàn cây xanh nếu không lãng phí giấy." },
+      { id: 6, before: "She won't have a sore throat ", after: " she doesn't drink iced water.", ans: "if", exp: "if (nếu): Cô ấy sẽ không bị đau họng nếu không uống nước đá." },
+      { id: 7, before: "Phong will be late for school ", after: " he spends too much time on that.", ans: "if", exp: "if (nếu): Phong sẽ muộn học nếu dành quá nhiều thời gian vào việc đó." },
+      { id: 8, before: "You won't get into trouble ", after: " you do something bad.", ans: "unless", exp: "unless (trừ khi): Bạn sẽ không gặp rắc rối trừ khi bạn làm điều gì xấu." },
+      { id: 9, before: "His friends won't come over to his house ", after: " they have enough time.", ans: "unless", exp: "unless (trừ khi): Bạn bè anh ấy sẽ không tới nhà chơi trừ khi họ có đủ thời gian." },
+      { id: 10, before: "You won't be able to find the way to the village ", after: " you use your GPS.", ans: "unless", exp: "unless (trừ khi): Bạn sẽ không tìm được đường tới làng trừ khi dùng GPS." }
+    ];
+
+    const VOCAB_EX11 = [
+      { id: 1, prompt: "If they don't practise a lot, they will lose the game.", answer: "Unless they practise a lot, they will lose the game.", alt: ["Unless they practice a lot, they will lose the game."] },
+      { id: 2, prompt: "I'll miss the train if I don't go now.", answer: "Unless I go now, I'll miss the train.", alt: ["Unless I go now, I will miss the train."] },
+      { id: 3, prompt: "If she doesn't answer the phone, leave her a message.", answer: "Unless she answers the phone, leave her a message.", alt: [] },
+      { id: 4, prompt: "If you don't pay the bill, I'll call the police.", answer: "Unless you pay the bill, I'll call the police.", alt: ["Unless you pay the bill, I will call the police."] },
+      { id: 5, prompt: "If he doesn't work hard, he won't pass the examination.", answer: "Unless he works hard, he won't pass the examination.", alt: ["Unless he works hard, he will not pass the examination."] }
+    ];
+
+    const VOCAB_EX12 = [
+      { id: 1, prompt: "Turn off all the lights and you will not pay more money.", answer: "If you turn off all the lights, you will not pay more money.", alt: ["If you turn off all the lights, you won't pay more money."] },
+      { id: 2, prompt: "Unless she wears warm clothes, she will have a cold.", answer: "If she doesn't wear warm clothes, she will have a cold.", alt: ["If she does not wear warm clothes, she will have a cold."] },
+      { id: 3, prompt: "Be careful or you may have an accident.", answer: "If you aren't careful, you may have an accident.", alt: ["If you are not careful, you may have an accident.", "If you are careful, you won't have an accident."] },
+      { id: 4, prompt: "Phone your parents or you will have trouble.", answer: "If you don't phone your parents, you will have trouble.", alt: ["If you do not phone your parents, you will have trouble.", "If you don't phone your parents, you have a trouble."] },
+      { id: 5, prompt: "Unless she whispers, everyone knows what she is saying.", answer: "If she doesn't whisper, everyone will know what she is saying.", alt: ["If she does not whisper, everyone knows what she is saying.", "If she doesn't whisper, everyone knows what she is saying."] },
+      { id: 6, prompt: "Stay here and you will feel safe.", answer: "If you stay here, you will feel safe.", alt: [] },
+      { id: 7, prompt: "Pay the electricity bill today or your electricity will be cut off.", answer: "If you don't pay the electricity bill today, your electricity will be cut off.", alt: ["If you do not pay the electricity bill today, your electricity will be cut off."] },
+      { id: 8, prompt: "Stop smoking otherwise your cough may be worse.", answer: "If you don't stop smoking, your cough may be worse.", alt: ["If you do not stop smoking, your cough may be worse.", "If you stop smoking, your cough won't be worse."] },
+      { id: 9, prompt: "Unless we use less fossil fuel, they will run out soon.", answer: "If we don't use less fossil fuel, they will run out soon.", alt: ["If we do not use less fossil fuel, they will run out soon.", "If we don't use less fossil fuel, they will be run out soon."] },
+      { id: 10, prompt: "Unless it stops raining today, we may be faced with a serious flood.", answer: "If it doesn't stop raining today, we may be faced with a serious flood.", alt: ["If it does not stop raining today, we may be faced with a serious flood."] },
+      { id: 11, prompt: "Do morning exercises regularly, your body will be fitter.", answer: "If you do morning exercises regularly, your body will be fitter.", alt: [] },
+      { id: 12, prompt: "Unless we use renewable energy, we will have nothing for the future generation.", answer: "If we don't use renewable energy, we will have nothing for the future generation.", alt: ["If we do not use renewable energy, we will have nothing for the future generation."] },
+      { id: 13, prompt: "The climate will change unless we reduce the use of non-renewable energy.", answer: "If we don't reduce the use of non-renewable energy, the climate will change.", alt: ["The climate will change if we don't reduce the use of non-renewable energy.", "If we do not reduce the use of non-renewable energy, the climate will change."] },
+      { id: 14, prompt: "Lock all the doors and no one can break into your house.", answer: "If you lock all the doors, no one can break into your house.", alt: [] },
+      { id: 15, prompt: "If we continue hunting polar bears, they will become extinct in the near future. (Rewrite with Unless / If not)", answer: "Unless we stop hunting polar bears, they will become extinct in the near future.", alt: ["If we don't stop hunting polar bears, they will become extinct in the near future.", "If we continue hunting polar bears, they will become extinct in the near future."] }
+    ];
+
+    const VOCAB_EX13 = [
+      { id: 1, prompt: "If you don’t do this now, you will regret it.", answer: "Unless you do this now, you will regret it.", alt: [] },
+      { id: 2, prompt: "I will feel bored if my best friend doesn't come to the party with me.", answer: "I will feel bored unless my best friend comes to the party with me.", alt: ["Unless my best friend comes to the party with me, I will feel bored."] },
+      { id: 3, prompt: "We won’t talk to her if she doesn't apologize.", answer: "We won’t talk to her unless she apologizes.", alt: ["We won't talk to her unless she apologizes.", "Unless she apologizes, we won't talk to her."] },
+      { id: 4, prompt: "The baby will cry louder if they don't give him some toys.", answer: "The baby will cry louder unless they give him some toys.", alt: ["Unless they give him some toys, the baby will cry louder."] },
+      { id: 5, prompt: "If she doesn't promise to come back home early, her father won’t let her go.", answer: "Unless she promises to come back home early, her father won’t let her go.", alt: ["Unless she promises to come back home early, her father won't let her go."] },
+      { id: 6, prompt: "If we don't buy a good map, we will be lost.", answer: "Unless we buy a good map, we will be lost.", alt: [] },
+      { id: 7, prompt: "If Mary doesn’t have enough money, she won’t buy that car.", answer: "Unless Mary has enough money, she won’t buy that car.", alt: ["Unless Mary has enough money, she won't buy that car.", "Unless Mary has enough money, she won't buy that ear."] },
+      { id: 8, prompt: "You can't have many job opportunities if you don't have an IELTS degree.", answer: "You can't have many job opportunities unless you have an IELTS degree.", alt: ["Unless you have an IELTS degree, you can't have many job opportunities."] },
+      { id: 9, prompt: "If you don't eat less, you can't lose weight.", answer: "Unless you eat less, you can't lose weight.", alt: ["Unless you eat less, you cannot lose weight."] },
+      { id: 10, prompt: "If he doesn't speak English well, he can't take part in this English contest.", answer: "Unless he speaks English well, he can't take part in this English contest.", alt: ["Unless he speaks English well, he cannot take part in this English contest."] }
+    ];
+
+    const VOCAB_EX14 = [
+      { id: 1, prompt: "If / we / not / go shopping / soon / we / be / late.", answer: "If we don't go shopping soon, we will be late.", alt: ["If we do not go shopping soon, we will be late."] },
+      { id: 2, prompt: "If Sarah / not be / ready / by 8 a.m / I / go / without her.", answer: "If Sarah isn't ready by 8 a.m, I will go without her.", alt: ["If Sarah is not ready by 8 a.m., I will go without her.", "If Sarah isn't ready by 8 a.m., I'll go without her."] },
+      { id: 3, prompt: "If / you / send / your mother / this letter / it / come / to / her / tomorrow.", answer: "If you send your mother this letter, it will come to her tomorrow.", alt: [] },
+      { id: 4, prompt: "She / get / the / job / if / she / do / well / in / interview.", answer: "She will get the job if she does well in the interview.", alt: ["She will get the job if she does well in interview."] },
+      { id: 5, prompt: "They / not miss / the flight / if they / be / in a hurry.", answer: "They won't miss the flight if they are in a hurry.", alt: ["They will not miss the flight if they are in a hurry."] },
+      { id: 6, prompt: "He / learn / quickly / if / he / practice / frequently.", answer: "He will learn quickly if he practices frequently.", alt: ["He will learn quickly if he practises frequently."] },
+      { id: 7, prompt: "If / it / rain / they / postpone / the match.", answer: "If it rains, they will postpone the match.", alt: [] },
+      { id: 8, prompt: "You / not be able to sleep / if / you watch / this horror movie.", answer: "You won't be able to sleep if you watch this horror movie.", alt: ["You will not be able to sleep if you watch this horror movie."] },
+      { id: 9, prompt: "I / go / shopping / with / my mother / if / I / have / time.", answer: "I will go shopping with my mother if I have time.", alt: ["I'll go shopping with my mother if I have time."] },
+      { id: 10, prompt: "If / you / be / hungry / eat / something.", answer: "If you are hungry, eat something.", alt: [] }
+    ];
+
+    const VOCAB_EX15 = [
+      { id: 1, html: `If (A) someone <u class="font-black text-teal-800">came (B)</u> into the store, smile (C) and say, “May (D) I help you?”`, opts: ["A", "B", "C", "D"], ans: 1, fix: "B: came → comes (Câu điều kiện loại 1 diễn tả sự việc có thật ở hiện tại/tương lai)." },
+      { id: 2, html: `If (A) you do not understand (B) what <u class="font-black text-teal-800">were written (C)</u> in the book, you could ask (D) Mr. Pike.`, opts: ["A", "B", "C", "D"], ans: 2, fix: "C: were written → is written / was written (Chủ ngữ 'what' chia động từ số ít)." },
+      { id: 3, html: `If (A) there isn't (B) enough food (C), we <u class="font-black text-teal-800">couldn't continue (D)</u> our journey.`, opts: ["A", "B", "C", "D"], ans: 3, fix: "D: couldn't continue → won't be able to continue / can't continue (Mệnh đề If hiện tại đơn nên mệnh đề chính dùng tương lai/hiện tại)." },
+      { id: 4, html: `If (A) anyone <u class="font-black text-teal-800">will phone (B)</u>, tell (C) them I'll be (D) back at 11:00.`, opts: ["A", "B", "C", "D"], ans: 1, fix: "B: will phone → phones (Mệnh đề If không dùng thì tương lai đơn 'will')." },
+      { id: 5, html: `I will come (A) to meet Mr. Pike and tell him about (B) your problems if (C) you <u class="font-black text-teal-800">didn't solve (D)</u> them.`, opts: ["A", "B", "C", "D"], ans: 3, fix: "D: didn't solve → don't solve (Câu điều kiện loại 1: mệnh đề chính 'will come' nên mệnh đề If chia hiện tại đơn)." }
+    ];
+
+    // PART III-C: SPEAKING
+    const SPEAKING_EX1 = [
+      { id: 1, q: "A: How do you greet your teachers in England?", opts: ["We say “Good morning” and their title and surname.", "We exchange friendly talks."], ans: 0, exp: "Ở Anh, học sinh chào giáo viên bằng 'Good morning' kèm danh xưng (Mr/Ms/Mrs) và họ." },
+      { id: 2, q: "A: Can we get food on the street here?", opts: ["Sure. People sell a lot of street food.", "No. You can find a lot of street vendors."], ans: 0, exp: "'Sure. People sell a lot of street food.' (Chắc chắn rồi, người ta bán rất nhiều đồ ăn đường phố)." },
+      { id: 3, q: "A: Many adults only have a coffee for breakfast.", opts: ["Because they have breakfast outside.", "Because they are in a hurry to work."], ans: 1, exp: "'Because they are in a hurry to work.' (Bởi vì họ đang vội đi làm)." },
+      { id: 4, q: "A: Which is the most common way of greeting around the world?", opts: ["I think it's the same way.", "I think it's shaking hands."], ans: 1, exp: "'I think it's shaking hands.' (Mình nghĩ đó là bắt tay)." },
+      { id: 5, q: "A: Are they moving around the fire?", opts: ["Yes, it's a tribal dance.", "Yes, it's folk music."], ans: 0, exp: "'Yes, it's a tribal dance.' (Đúng vậy, đó là một vũ điệu bộ lạc)." },
+      { id: 6, q: "A: Is it their traditional craft?", opts: ["Yes, it is passed from generation to generation.", "Yes, it is passed from place to place."], ans: 0, exp: "Nghề thủ công truyền thống được truyền từ thế hệ này sang thế hệ khác (from generation to generation)." },
+      { id: 7, q: "A: Her voice of English is excellent.", opts: ["But she is a native speaker.", "But English is not her native language."], ans: 1, exp: "Dùng 'But' thể hiện sự tương phản: Tiếng Anh của cô ấy rất xuất sắc dù tiếng Anh không phải tiếng mẹ đẻ của cô ấy." },
+      { id: 8, q: "A: Weaving takes a lot of time and work.", opts: ["But we should maintain the traditional craft.", "And it does not belong to traditional lifestyles."], ans: 0, exp: "'But we should maintain the traditional craft.' (Nhưng chúng ta nên duy trì nghề thủ công truyền thống này)." },
+      { id: 9, q: "A: What do people do to maintain their traditional lifestyle?", opts: ["They enjoy having fast food when they are in a hurry.", "They hold their festivals every year."], ans: 1, exp: "'They hold their festivals every year.' (Họ tổ chức lễ hội hàng năm)." },
+      { id: 10, q: "A: I think Vietnamese people enjoy fresh seafood.", opts: ["Sure. They prefer traditional dishes.", "No doubt. Viet Nam has a long coastline."], ans: 1, exp: "'No doubt. Viet Nam has a long coastline.' (Không nghi ngờ gì nữa. Việt Nam có đường bờ biển dài)." }
+    ];
+
+    const SPEAKING_EX2 = {
+      choices: {
+        A: "Yes; Conical hats have been present at many exhibitions and craft fairs.",
+        B: "You're right. It takes much more time and skill to make flat palm hats instead of ordinary conical hats.",
+        C: "Of course, here you are.",
+        D: "Hats made in factories are cheaper and more convenient but the craft has been passed from generation to generation. Many young villagers in Chuong Village have become skilled workers.",
+        E: "It's a conical hat or 'non la', Linda.",
+        F: "It was made in a village well-known for a long history of conical-hat making — it's Chuong Village in Thanh Oai District in Ha Noi."
+      },
+      turns: [
+        { id: 1, speakerA: "What are you holding in your hands, Mai?", ans: "E", exp: "Trả lời câu hỏi bạn đang cầm gì trên tay -> E (Đó là chiếc nón lá)." },
+        { id: 2, speakerA: "It looks very nice and charming. Can I try it on?", ans: "C", exp: "Trả lời lời xin phép đội thử -> C (Tất nhiên rồi, của bạn đây)." },
+        { id: 3, speakerA: "Wow, it's fantastic to wear something like this on the head. Where was it made?", ans: "F", exp: "Trả lời câu hỏi 'Nó được làm ở đâu?' -> F (Làng Chuông, Thanh Oai, Hà Nội)." },
+        { id: 4, speakerA: "I think each hat takes workers a lot of time.", ans: "B", exp: "Đồng tình về thời gian và kỹ năng làm nón -> B." },
+        { id: 5, speakerA: "Do young people follow the traditional handicraft?", ans: "D", exp: "Trả lời câu hỏi về giới trẻ nối nghề thủ công -> D (Nhiều thanh niên làng Chuông đã trở thành thợ lành nghề)." },
+        { id: 6, speakerA: "Do you introduce this traditional hat to foreigners?", ans: "A", exp: "Trả lời việc giới thiệu nón lá ra quốc tế -> A (Nón lá đã có mặt tại nhiều triển lãm và hội chợ thủ công)." }
+      ]
+    };
+
+    const SPEAKING_EX3 = {
+      choices: {
+        A: "The festival starts with the worshipping ceremony to pray for a wealthy and happy life for the whole year.",
+        B: "It's held on the 12th day of the 1st lunar month.",
+        C: "It's an essential part of the festival with performances of Boi singing.",
+        D: "Yes, I'm reading the notice of the Whale festival or Cau Ngu festival in Binh Thuan Province next week.",
+        E: "Some fishermen set off a few days travelling long distances at sea to catch a big net of fish.",
+        F: "Vietnamese people consider them as friendly companions during sea voyage, and they can bring good luck to sailors, too. When they die, people build temples to honour them.",
+        G: "You bet. There are games of fish catching, net casting and raw fish catching."
+      },
+      turns: [
+        { id: 1, speakerA: "Are you reading the news, Phong?", ans: "D", exp: "Trả lời câu hỏi Yes/No về việc đọc tin tức -> D (Đúng vậy, mình đang đọc thông báo về lễ hội Cầu Ngư ở Bình Thuận)." },
+        { id: 2, speakerA: "Why are there festivals for whales? Are they only ordinary mammals at sea?", ans: "F", exp: "Giải thích lý do ngư dân thờ cá Ông -> F (Người Việt coi cá voi là bạn đồng hành thân thiện mang lại may mắn trên biển)." },
+        { id: 3, speakerA: "It's very interesting. What are the activities of the Whale festival?", ans: "A", exp: "Mô tả hoạt động mở đầu lễ hội -> A (Lễ hội bắt đầu với lễ cúng cầu một năm ấm no hạnh phúc)." },
+        { id: 4, speakerA: "Are there any games during the festival?", ans: "G", exp: "Trả lời câu hỏi về các trò chơi dân gian -> G (Chắc chắn rồi, có thi bắt cá, quăng chài...)." },
+        { id: 5, speakerA: "How about music in the festival?", ans: "C", exp: "Trả lời câu hỏi về âm nhạc trong lễ hội -> C (Hát bội là phần không thể thiếu)." },
+        { id: 6, speakerA: "And what is the time for the festival?", ans: "B", exp: "Trả lời thời gian diễn ra lễ hội -> B (Ngày 12 tháng Giêng âm lịch)." }
+      ]
+    };
+
+    const SPEAKING_EX4 = [
+      { id: 1, before: "", opts: ["I'm sure", "Maybe", "I wonder"], after: " your mum will like your present. She always prefers yours.", ans: "I'm sure", exp: "Câu sau giải thích 'Mẹ bạn luôn thích quà của bạn nhất' -> thể hiện sự chắc chắn: I'm sure." },
+      { id: 2, before: "", opts: ["Perhaps", "No doubt", "Maybe"], after: " this is the Mona Lisa painting. You can see the name of the painter, Leonardo da Vinci, on it.", ans: "No doubt", exp: "Có tên họa sĩ trên tranh làm bằng chứng rõ ràng -> No doubt (Không nghi ngờ gì nữa)." },
+      { id: 3, before: "", opts: ["Perhaps", "I'm sure", "I'm certain"], after: " the teacher will punish you for the drawings you have done on the walls or she'll like them.", ans: "Perhaps", exp: "Có 'or' đưa ra hai khả năng chưa chắc chắn -> Perhaps (Có lẽ)." },
+      { id: 4, before: "", opts: ["I wonder", "I'm sure", "No doubt"], after: " that is the jacket that the captain wore when he arrived in the South Pole.", ans: "No doubt", exp: "Khẳng định chắc chắn điều gì -> No doubt (hoặc I'm sure; trong ngữ cảnh chỉ vật trưng bày dùng No doubt / I'm sure)." },
+      { id: 5, before: "", opts: ["I'm not sure", "I'm certain", "I'm sure"], after: " that is the right place for the picture. What about the bedroom?", ans: "I'm not sure", exp: "Câu sau hỏi gợi ý chỗ khác ('What about the bedroom?') -> không chắc chắn: I'm not sure." },
+      { id: 6, before: "", opts: ["Maybe", "I'm not sure", "I'm certain"], after: " he will be ill. He has been sitting in the sun for three hours.", ans: "I'm certain", exp: "Ngồi ngoài nắng 3 tiếng đồng hồ là căn cứ chắc chắn -> I'm certain (Tôi chắc chắn)." },
+      { id: 7, before: "", opts: ["Maybe", "I'm not sure", "I'm certain"], after: " that you can help protect the environment by collecting the garbage.", ans: "I'm certain", exp: "Sau 'Maybe' và 'I'm not sure' thường không dùng mệnh đề 'that' khẳng định mạnh như vậy -> I'm certain that..." },
+      { id: 8, before: "", opts: ["I'm sure", "Maybe", "I wonder"], after: " which story Grandma is going to tell us.", ans: "I wonder", exp: "Cấu trúc 'I wonder + từ để hỏi (which...)' -> Tôi tự hỏi bà sắp kể câu chuyện nào." },
+      { id: 9, before: "The weather is lovely. ", opts: ["I'm sure", "Maybe", "I wonder"], after: " they are enjoying the picnic in the woods.", ans: "I'm sure", exp: "Thời tiết đẹp là cơ sở để tin chắc -> I'm sure." },
+      { id: 10, before: "", opts: ["I'm sure", "Maybe", "I wonder"], after: " she has a lot of work to do, and she will have to surf the net until a late hour of the day.", ans: "I'm sure", exp: "Khẳng định suy đoán có cơ sở -> I'm sure." },
+      { id: 11, before: "", opts: ["No doubt", "I'm not sure", "I wonder"], after: " he won't be able to escape from that scary shark.", ans: "No doubt", exp: "No doubt + mệnh đề khẳng định chắc chắn tình huống nguy hiểm." }
+    ];
+
+    // PART III-D: READING
+    const READING_EX1 = [
+      {
+        title: "Passage 1: High-Speed Internet & Disaster Prevention",
+        passageHtml: `Nowadays, with the high-speed Internet <span class="blank-pill" data-q="1">(1) _______</span>, people can quickly update the <span class="blank-pill" data-q="2">(2) _______</span> news on the coming natural disasters in their neighborhood. For example, last year many flood victims in Da Nang were rescued from deep flooded areas <span class="blank-pill" data-q="3">(3) _______</span> to the short videos and images of where they got stuck they posted on social networks like Facebook or TikTok. In addition, the collaborative work on storm and flood prevention between departments goes <span class="blank-pill" data-q="4">(4) _______</span> because they can have video conferences to guide and evacuate locals from dangerous areas. In the future, the communication <span class="blank-pill" data-q="5">(5) _______</span> people and the rescue teams might be much more convenient when telepathy technology has a breakthrough.`,
+        questions: [
+          { id: 1, opts: ["connect", "connecting", "connection", "connector"], ans: 2, exp: "Internet connection (kết nối Internet)." },
+          { id: 2, opts: ["latest", "last", "later", "late"], ans: 0, exp: "the latest news (tin tức mới nhất)." },
+          { id: 3, opts: ["despite", "because", "thank", "thanks"], ans: 3, exp: "thanks to + N/V-ing (nhờ có...)." },
+          { id: 4, opts: ["smoothy", "smoothly", "smooth", "smoother"], ans: 1, exp: "Bổ nghĩa cho động từ 'goes' cần trạng từ -> smoothly (suôn sẻ, trôi chảy)." },
+          { id: 5, opts: ["by", "with", "between", "from"], ans: 2, exp: "between A and B (giữa người dân và đội cứu hộ)." }
+        ]
+      },
+      {
+        title: "Passage 2: How Computers Help Us",
+        passageHtml: `Computers are helpful in many ways. First, they are fast. They can work with information even <span class="blank-pill" data-q="6">(1) _______</span> than a person. Second, computers can work with a lot of information at the same time. Third, they can store information for a long time. They do not forget things that the common people do. <span class="blank-pill" data-q="7">(2) _______</span>, computers are almost always correct. They are not perfect, but they usually do not make mistakes.
+
+Recently, it is important <span class="blank-pill" data-q="8">(3) _______</span> about computers. There are a number of things to learn. Many companies have computers at work. In addition, most universities <span class="blank-pill" data-q="9">(4) _______</span> day and night courses in Computer Science. Another way to learn is from a book, or from a friend. After a few hours of practice, you can <span class="blank-pill" data-q="10">(5) _______</span> with computers.`,
+        questions: [
+          { id: 6, opts: ["quickly", "quicklier", "more quickly", "most quickly"], ans: 2, exp: "So sánh hơn của trạng từ dài 'quickly' (có 'than') -> more quickly." },
+          { id: 7, opts: ["Finally", "Finish", "Final", "Finishing"], ans: 0, exp: "Trạng từ nối ý cuối cùng đầu câu -> Finally (Cuối cùng là)." },
+          { id: 8, opts: ["know", "knew", "knowing", "to know"], ans: 3, exp: "Cấu trúc: It is + adj + to V -> to know." },
+          { id: 9, opts: ["have", "has", "had", "having"], ans: 0, exp: "Chủ ngữ số nhiều 'most universities' chia hiện tại đơn -> have." },
+          { id: 10, opts: ["do", "play", "get", "work"], ans: 3, exp: "work with computers: làm việc với máy tính." }
+        ]
+      }
+    ];
+
+    const READING_EX2 = [
+      {
+        title: "Passage 1: Life in the Big City",
+        text: `Life in the big city is fast-paced, fun and exciting. There are countless job opportunities and activities to occupy your time. However, with the good, there also comes the bad. Although the big city has more job opportunities, there are also more people competing for a single job. This can make your job search frustrating. Oddly enough, you will see hundreds, if not thousands of jobs available each week, but you still might remain unemployed, especially when the economy is down. In addition, the cost of living is typically higher in big cities, and it can cost you an arm and a leg for a small apartment in a decent area of the city, not to mention other costs to fulfill your basic demands. Diversity is a good thing, but the number of people can be a bit overwhelming if you are not accustomed to it. There will always be crowds and always be people around. Moreover, traffic can be a nightmare in the big city. It can get so bad that it can turn you into an evil person. If you hate driving in traffic, then the big city life is not for you. Heavy traffic also contributes to pollution, which is one of the biggest disadvantages of living in the city. Obviously, our health is affected most by certain diseases relating to the respiratory system and other body parts. A lot of premature deaths are supposed to be the result of long-term exposure to small particles. Most importantly, there is always more crime in a big city, causing you to second-guess your decision for living in a big city. You are much more likely to be a victim of a crime living in a big city than in a small town.`,
+        questions: [
+          { id: 1, q: "According to the passage, some good things of living in the city are ____________.", opts: ["excellent educational system and recreational activities", "excellent educational system and countless job opportunities", "countless job opportunities and activities to occupy your time", "a lot of kinds of entertainment and shopping centers"], ans: 2, exp: "Dẫn chứng câu 2: 'There are countless job opportunities and activities to occupy your time.'" },
+          { id: 2, q: "While big cities have more job opportunities, it also gives ____________.", opts: ["more competition for a single job", "higher salary", "growing economic crisis", "greater chances of being unemployed"], ans: 0, exp: "Dẫn chứng: 'there are also more people competing for a single job.'" },
+          { id: 3, q: "What does the phrase “cost an arm and a leg” mean?", opts: ["your legs and arms have good value", "cost a small amount of money", "you must work hard to earn money", "cost a lot of money"], ans: 3, exp: "Thành ngữ 'cost an arm and a leg' nghĩa là cực kỳ đắt đỏ (cost a lot of money)." },
+          { id: 4, q: "According to the paragraph, city is not a perfect place for ____________.", opts: ["extroverted people", "introverted people", "people who hate driving in traffic", "people who prefer a busy life"], ans: 2, exp: "Dẫn chứng: 'If you hate driving in traffic, then the big city life is not for you.'" },
+          { id: 5, q: "In the big city, people tend to ____________ when traffic is getting heavy.", opts: ["go crazy", "get enough time to relax", "wait a bit longer", "slow down themselves"], ans: 0, exp: "Dẫn chứng: 'It can get so bad that it can turn you into an evil person' (trở nên cáu kỉnh/phát điên)." },
+          { id: 6, q: "Which of the following sentences is NOT true?", opts: ["Pollution causes health problems.", "Cities are always crowded.", "It costs a lot of money to live in a big city.", "Crime is not a serious problem in big cities."], ans: 3, exp: "Sai vì bài đọc nêu rõ: 'Most importantly, there is always more crime in a big city'." }
+        ]
+      },
+      {
+        title: "Passage 2: Mongolian Nomadic Lifestyle",
+        text: `For 3,000 years, Mongolians have lived in the rural areas, moving to search new grassland for their cattle. They depend on their livestock for a living. Today, about half of Mongolia's population is living in the ger and moving their camping equipment several times a year. Nomadic life develops in summer and survives in winter. When the weather is warm, they work hard on their farms to get milk and make airag — a type of milk alcohol, consuming meat from their sheep and goats. Once winter comes, temperatures drop quickly and they stay indoors and survive on horse meat.
+
+With the rise of technology, changes in the Mongolian nomadic lifestyle are almost inevitable. Many herders use motorbikes to herd cattle and horses. To move their homes, they use trucks instead of ox carts. Solar panels are also becoming an addition to the ger, giving them access to electricity without being confined to one place. The nomads use solar energy to power TV sets and mobile phones.`,
+        questions: [
+          { id: 7, q: "Mongolians regularly move from place to place in order to _______.", opts: ["look for food for their family", "find grassland for their livestock", "herd their cattle and horses", "sell their animals and farm products"], ans: 1, exp: "Dẫn chứng câu 1: 'moving to search new grassland for their cattle.'" },
+          { id: 8, q: "How many Mongolians still live a traditional nomadic life?", opts: ["Close to 40 percent", "More than 50 percent", "About 50 percent", "About 60 percent"], ans: 2, exp: "Dẫn chứng: 'Today, about half of Mongolia's population is living in the ger...' (about half = about 50 percent)." },
+          { id: 9, q: "What is the Mongolian's main food in winter?", opts: ["horse meat", "sheep meat", "goat meat", "airag"], ans: 0, exp: "Dẫn chứng: 'Once winter comes... they stay indoors and survive on horse meat.'" },
+          { id: 10, q: "Today, Mongolian nomads _______.", opts: ["use solar energy to power electronic devices", "don't lead their lifestyles as herders any more", "use ox carts to move their homes", "have the advantage of city life"], ans: 0, exp: "Dẫn chứng câu cuối: 'The nomads use solar energy to power TV sets and mobile phones.'" },
+          { id: 11, q: "Which of the following is NOT true about Mongolian nomads?", opts: ["They live in the countryside.", "They live near and for their livestock.", "They are now taking advantage of modern technology.", "They work hard in winter when the temperatures are low."], ans: 3, exp: "Sai vì họ làm việc chăm chỉ trên nông trại vào mùa hè ấm áp ('When the weather is warm, they work hard...'), còn mùa đông thì ở trong nhà." }
+        ]
+      },
+      {
+        title: "Passage 3: The Wodaabe Tribe",
+        text: `1. In the strong heat of the Sahara Desert, a celebration is getting started. It's a competition — a beauty contest, and the contestants — people taking part in it — consider it serious. Contestants are wearing colorful clothes, putting their make-up and doing their hair. This is a beauty contest with a difference. The contestants aren't women, they're men.
+
+2. The Wodaabe Tribe in Nigeria, a group of about 45,000 nomadic cattle herders, travel through the Sahara Desert raising cows. They consider themselves the most beautiful people in the world.
+
+3. Every year the Wodaabe hold a beauty contest to celebrate the rainy season. Groups of young men dance for hours in front of female judges — people deciding who are the winners. I can't wait for it to start. There's nothing like it anywhere else.
+
+4. The men put on costumes with ostrich feathers, beads and brightly-coloured materials. They also paint their faces, for example, a long line painted from the forehead to the chin. Soon the dance begins. The men stand in a circle and move round as they dance. Dancing in circles for hours under the desert sun can be very tiring.
+
+5. By the end of the dance there are three winners. The losers have to wait until next year's contest to try again. I hope that the Wodaabe continue this fantastic celebration for some time to come.`,
+        questions: [
+          { id: 12, q: "What is so unusual about the beauty contest?", opts: ["The bright clothes", "The special face paint", "The contestants' hair", "The people who compete"], ans: 3, exp: "Đoạn 1: 'The contestants aren't women, they're men.' (Thí sinh dự thi là nam giới)." },
+          { id: 13, q: "What does the writer suggest about the Wodaabe people in the second paragraph?", opts: ["They have a high opinion of themselves.", "The men want to impress each other.", "They get everything they need from their animals.", "They pay most attention to the clothing they wear."], ans: 0, exp: "Đoạn 2: 'They consider themselves the most beautiful people in the world.' (Họ tự hào / đánh giá cao bản thân)." },
+          { id: 14, q: "The writer is excited to see the festival because _______.", opts: ["he has waited for it to start for a long time", "he has travelled a long way to see it", "he thinks everyone else seems too serious", "he wants to see a unique event"], ans: 3, exp: "Đoạn 3: 'There's nothing like it anywhere else.' (Một sự kiện độc nhất vô nhị)." },
+          { id: 15, q: "What is the purpose of paragraph 4?", opts: ["to show how beautiful the contestants become", "to give examples of Wodaabe beauty preparations", "to express the difficulty of costume-making", "to emphasise how stressful the Wodaabe feel about the contest"], ans: 1, exp: "Đoạn 4 mô tả cách các chàng trai trang phục, đính hạt cườm và vẽ mặt chuẩn bị cho cuộc thi." },
+          { id: 16, q: "What do we learn about the writer's feelings towards the festival?", opts: ["He feels the competition isn't fair on the losers.", "He thinks the tradition should be continued.", "He believes the competitions are nothing special.", "He thinks it's too tiring for the Wodaabe men."], ans: 1, exp: "Câu cuối: 'I hope that the Wodaabe continue this fantastic celebration for some time to come.'" }
+        ]
+      },
+      {
+        title: "Passage 4: Australian Aborigines",
+        text: `There are about 500 ethnic groups in Australia called Aboriginals. Before white people came, Aboriginal people lived throughout Australia, and the highest population was along the coast.
+
+They were traditionally hunters and gatherers who did not live in one place. They moved around their country to search for food. Within the clan, all members had specific roles and responsibilities to ensure the survival of their community. Men hunted animals, such as kangaroos, emus, birds, reptiles and fish. Women collected fruits, honey, insects, eggs and plants. They had a steady supply of food thanks to hunting and gathering. They were experts in finding sources of water.
+
+Since the British first came to Australia, Aboriginals lost most of their land and a large number of native people were killed due to huge waves of diseases. Today more than half of all Aboriginals live in towns, often in the suburbs in bad living conditions.
+
+Nowadays, there are laws to protect the rights of Aboriginals, and Aboriginal communities have their own territory, and mining companies can't have projects on their sacred land.`,
+        questions: [
+          { id: 17, q: "All of these are true about Aboriginals before white people came to Australia except _______.", opts: ["there were hundreds of ethnic groups", "they lived throughout Australia", "they were nomads — moving around the country", "they lived inland mostly in order to find food"], ans: 3, exp: "Sai vì đoạn 1 nói mật độ dân số cao nhất tập trung dọc theo bờ biển ('along the coast'), không phải sống chủ yếu trong đất liền ('inland')." },
+          { id: 18, q: "Aboriginals lived by _______.", opts: ["hunting and gathering", "farming and raising animals", "growing fruits and raising animals", "selling water sources to white people"], ans: 0, exp: "Đoạn 2: 'They were traditionally hunters and gatherers...'" },
+          { id: 19, q: "After the arrival of the British, the population of Aboriginals dropped sharply because of _______.", opts: ["wars", "loss of land", "diseases", "bad living conditions"], ans: 2, exp: "Đoạn 3: 'a large number of native people were killed due to huge waves of diseases.'" },
+          { id: 20, q: "The laws try to protect _______.", opts: ["the operation of mining companies", "the survival of the Aboriginals on their own land", "the rights of white people throughout Australia", "the rights of mining companies on the territories of the Aboriginals"], ans: 1, exp: "Đoạn 4: Luật bảo vệ quyền lợi của thổ dân trên vùng lãnh thổ/đất thiêng của họ." },
+          { id: 21, q: "The word 'clan' in paragraph 2 is closest in meaning to _______.", opts: ["survival", "tradition", "community", "country"], ans: 2, exp: "clan (thị tộc, bộ tộc) ≈ community (cộng đồng)." }
+        ]
+      }
+    ];
+
+    const READING_EX3 = {
+      title: "The Tay Ethnic Group",
+      text: `The Tay ethnic group is the second largest ethnic group in Viet Nam, only after the Kinh. The Tay ethnic group has 1,700,000 people. They live mainly in Northern and Northwestern provinces, such as Cao Bang, Bac Kan, Lang Son, Ha Giang, Thai Nguyen and Lao Cai. The Tay live on farming. They plant rice on terraced fields. Other crops and fruit trees can be grown besides rice. They raise cattle and poultry. On festival occasions, they make many kinds of cakes, such as square rice cakes, round rice cakes, black rice sesame cakes, lime-water dumpling, and so on. The Tay play a very important role in the Vietnamese culture, customs and cuisine.`,
+      questions: [
+        { id: 1, q: "How big is the Tay ethnic group in the ethnic groups in Viet Nam?", model: "It is the second largest ethnic group in Viet Nam (only after the Kinh), with 1,700,000 people.", keywords: ["second", "1,700,000"] },
+        { id: 2, q: "Where do they mainly live?", model: "They live mainly in Northern and Northwestern provinces (such as Cao Bang, Bac Kan, Lang Son, Ha Giang, Thai Nguyen and Lao Cai).", keywords: ["northern", "northwestern", "cao bang", "lang son"] },
+        { id: 3, q: "What do the Tay live on?", model: "They live on farming.", keywords: ["farming"] },
+        { id: 4, q: "Which animals do they raise?", model: "They raise cattle and poultry.", keywords: ["cattle", "poultry"] },
+        { id: 5, q: "What are their specialities on festival occasions?", model: "Their specialities are many kinds of cakes, such as square rice cakes, round rice cakes, black rice sesame cakes, and lime-water dumplings.", keywords: ["cakes", "rice cakes", "dumpling"] }
+      ]
+    };
+
+    // PART III-E: WRITING (20 SENTENCES)
+    const WRITING_EX1 = [
+      { id: 1, tokens: ["is", "famous", "Which", "spaghetti?", "for", "country"], answer: "Which country is famous for spaghetti?", alt: [] },
+      { id: 2, tokens: ["the", "traditional", "find", "You", "in", "lifestyle", "interesting.", "Alaska", "might"], answer: "You might find the traditional lifestyle in Alaska interesting.", alt: [] },
+      { id: 3, tokens: ["I", "weak", "points.", "online", "think", "has", "some", "learning"], answer: "I think online learning has some weak points.", alt: [] },
+      { id: 4, tokens: ["changing", "and", "way", "working?", "learning", "our", "Is", "technology", "of"], answer: "Is technology changing our way of learning and working?", alt: ["Is technology changing our way of working and learning?"] },
+      { id: 5, tokens: ["go", "will", "sledding", "tomorrow.", "We", "dog"], answer: "We will go dog sledding tomorrow.", alt: [] },
+      { id: 6, tokens: ["camping", "They", "rain.", "go", "doesn’t", "it", "if", "will"], answer: "They will go camping if it doesn’t rain.", alt: ["They will go camping if it doesn't rain."] },
+      { id: 7, tokens: ["not", "lessons", "offline", "are", "as", "interesting", "Online", "ones.", "as"], answer: "Online lessons are not as interesting as offline ones.", alt: [] },
+      { id: 8, tokens: ["It’s", "maintain", "traditional", "their", "lifestyles.", "villages", "for", "to", "difficult", "some"], answer: "It’s difficult for some villages to maintain their traditional lifestyles.", alt: ["It's difficult for some villages to maintain their traditional lifestyles."] },
+      { id: 9, tokens: ["well-known", "fish", "and", "for", "is", "England", "chips."], answer: "England is well-known for fish and chips.", alt: [] },
+      { id: 10, tokens: ["you", "don’t", "late", "you", "will", "up,", "meeting.", "be", "If", "the", "hurry", "for"], answer: "If you don’t hurry up, you will be late for the meeting.", alt: ["If you don't hurry up, you will be late for the meeting."] },
+      { id: 11, tokens: ["I will start", "the gym", "going to", "next week", "my lifestyle", "to improve."], answer: "I will start going to the gym next week to improve my lifestyle.", alt: [] },
+      { id: 12, tokens: ["I", "fast food anymore", "won't eat", "I want to have", "because", "a healthier lifestyle."], answer: "I won't eat fast food anymore because I want to have a healthier lifestyle.", alt: ["I won’t eat fast food anymore because I want to have a healthier lifestyle."] },
+      { id: 13, tokens: ["try to", "Will you", "eat", "and vegetables to", "more fruits", "have a better", "lifestyle?"], answer: "Will you try to eat more fruits and vegetables to have a better lifestyle?", alt: [] },
+      { id: 14, tokens: ["She", "a yoga class", "will join", "next month", "her stress and", "to reduce", "improve her lifestyle."], answer: "She will join a yoga class next month to reduce her stress and improve her lifestyle.", alt: [] },
+      { id: 15, tokens: ["They", "up late anymore", "won't stay", "because", "to have a", "they want", "lifestyle", "more balanced."], answer: "They won't stay up late anymore because they want to have a more balanced lifestyle.", alt: ["They won’t stay up late anymore because they want to have a more balanced lifestyle."] },
+      { id: 16, tokens: ["to walk to", "Will he try", "work instead of", "adopt a more", "driving to", "active lifestyle?"], answer: "Will he try to walk to work instead of driving to adopt a more active lifestyle?", alt: [] },
+      { id: 17, tokens: ["We", "cooking at home", "will start", "more often", "a healthier lifestyle", "to have."], answer: "We will start cooking at home more often to have a healthier lifestyle.", alt: [] },
+      { id: 18, tokens: ["She", "anymore because", "a healthy", "she knows it's not", "won't smoke", "lifestyle."], answer: "She won't smoke anymore because she knows it's not a healthy lifestyle.", alt: ["She won’t smoke anymore because she knows it’s not a healthy lifestyle."] },
+      { id: 19, tokens: ["Will", "to reduce", "a better", "their screen time", "they try", "to have", "lifestyle?"], answer: "Will they try to reduce their screen time to have a better lifestyle?", alt: [] },
+      { id: 20, tokens: ["He", "practising", "to improve", "mindfulness", "will start", "meditation", "overall lifestyle", "his mental health", "and."], answer: "He will start practising mindfulness meditation to improve his mental health and overall lifestyle.", alt: [] }
+    ];
+
+    // =========================================================================
+    // 2. CURRICULUM NAVIGATION MENU STRUCTURE
+    // =========================================================================
+    const MENU_SECTIONS = [
+      {
+        id: "home",
+        title: "Quest Map & Hub",
+        icon: "fa-map-location-dot",
+        items: []
+      },
+      {
+        id: "theory",
+        title: "Part I. Theory & Study",
+        icon: "fa-book-open",
+        items: [
+          { id: "theory-vocab", label: "A. Vocabulary & Word Forms", count: 38 },
+          { id: "theory-grammar", label: "B. Grammar: Future & 1st Cond.", count: 0 },
+          { id: "theory-pron", label: "C. Pronunciation: /br/ & /pr/", count: 0 }
+        ]
+      },
+      {
+        id: "phonetics",
+        title: "Part II-A. Phonetics",
+        icon: "fa-volume-high",
+        items: [
+          { id: "phon-ex1", label: "Ex 1: /br/ vs /pr/ Word Sorter", count: 20 },
+          { id: "phon-ex2", label: "Ex 2: Single/Double Underline", count: 8 },
+          { id: "phon-ex3", label: "Ex 3: Odd One Out (Pronunciation)", count: 10 },
+          { id: "phon-ex4", label: "Ex 4: Word Stress Pattern", count: 10 }
+        ]
+      },
+      {
+        id: "vocab",
+        title: "Part II-B. Vocab & Grammar",
+        icon: "fa-spell-check",
+        items: [
+          { id: "vocab-ex1", label: "Ex 1: Word-Meaning Matching", count: 6 },
+          { id: "vocab-ex2", label: "Ex 2: 60 Multiple Choice Qs", count: 60 },
+          { id: "vocab-ex3", label: "Ex 3: Verb Form Completion", count: 10 },
+          { id: "vocab-ex4", label: "Ex 4: CLOSEST in Meaning", count: 5 },
+          { id: "vocab-ex5", label: "Ex 5: OPPOSITE in Meaning", count: 5 },
+          { id: 6, id: "vocab-ex6", label: "Ex 6: Word Formation (15 Qs)", count: 15 },
+          { id: "vocab-ex7", label: "Ex 7: Future Simple Tense", count: 10 },
+          { id: "vocab-ex8", label: "Ex 8: 1st Conditional Verbs", count: 10 },
+          { id: "vocab-ex9", label: "Ex 9: Bracket Verb Choice", count: 10 },
+          { id: "vocab-ex10", label: "Ex 10: Fill in 'if' or 'unless'", count: 10 },
+          { id: "vocab-ex11", label: "Ex 11: Rewrite with 'Unless' (5 Qs)", count: 5 },
+          { id: "vocab-ex12", label: "Ex 12: Rewrite 1st Conditional (15 Qs)", count: 15 },
+          { id: "vocab-ex13", label: "Ex 13: Rewrite Using 'unless' (10 Qs)", count: 10 },
+          { id: 14, id: "vocab-ex14", label: "Ex 14: Sentences from Cues", count: 10 },
+          { id: "vocab-ex15", label: "Ex 15: Error Identification", count: 5 }
+        ]
+      },
+      {
+        id: "speaking",
+        title: "Part III-C. Speaking",
+        icon: "fa-comments",
+        items: [
+          { id: "speak-ex1", label: "Ex 1: Short Exchanges (10 Qs)", count: 10 },
+          { id: "speak-ex2", label: "Ex 2: Dialogue: Conical Hat", count: 6 },
+          { id: "speak-ex3", label: "Ex 3: Dialogue: Whale Festival", count: 6 },
+          { id: "speak-ex4", label: "Ex 4: Certainty & Uncertainty", count: 11 }
+        ]
+      },
+      {
+        id: "reading",
+        title: "Part III-D. Reading",
+        icon: "fa-newspaper",
+        items: [
+          { id: "read-ex1", label: "Ex 1: Cloze Passages (10 Qs)", count: 10 },
+          { id: "read-ex2", label: "Ex 2: 4 Reading Passages (21 Qs)", count: 21 },
+          { id: "read-ex3", label: "Ex 3: The Tay Ethnic Group Q&A", count: 5 }
+        ]
+      },
+      {
+        id: "writing",
+        title: "Part III-E. Writing",
+        icon: "fa-pen-nib",
+        items: [
+          { id: "write-ex1", label: "Ex 1: Reorder Words (20 Qs)", count: 20 }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 3. STATE MANAGEMENT & PERSISTENCE
+    // =========================================================================
+    const STORAGE_KEY = "g8_unit6_quest_v1";
+    let state = {
+      activeRoute: "home",
+      xp: 0,
+      streak: 0,
+      solved: {},
+      vocabSearch: "",
+      vocabEx2Page: 0,
+      readEx2Page: 0,
+      writeEx1Page: 0,
+      selectedPhonWordId: 1,
+      selectedVocab1Slot: 1,
+      selectedSpeak2Slot: 1,
+      selectedSpeak3Slot: 1,
+      writeBuilder: {}
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state.xp = parsed.xp || 0;
+          state.streak = parsed.streak || 0;
+          state.solved = parsed.solved || {};
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          xp: state.xp,
+          streak: state.streak,
+          solved: state.solved
+        }));
+      } catch (e) {}
+      updateHeaderHUD();
+      renderSidebar();
+    }
+
+    function recordAnswer(exKey, qId, isCorrect, userVal) {
+      const key = `${exKey}:${qId}`;
+      const prev = state.solved[key];
+      if (isCorrect) {
+        if (!prev || !prev.correct) {
+          state.xp += 10;
+          state.streak += 1;
+          showToast(`Correct! +10 XP (Streak: ${state.streak})`, true);
+        } else {
+          showToast("Already mastered!", true);
+        }
+      } else {
+        state.streak = 0;
+        showToast("Not quite — check the explanation!", false);
+      }
+      state.solved[key] = { correct: isCorrect, userVal };
+      saveState();
+    }
+
+    function getExerciseProgress(exId, totalCount) {
+      if (!totalCount) return { done: 0, total: 0, pct: 0 };
+      let done = 0;
+      for (const k in state.solved) {
+        if (k.startsWith(exId + ":") && state.solved[k].correct) {
+          done++;
+        }
+      }
+      return {
+        done,
+        total: totalCount,
+        pct: Math.round((done / totalCount) * 100)
+      };
+    }
+
+    function getTotalProgress() {
+      let totalQ = 0;
+      let totalDone = 0;
+      MENU_SECTIONS.forEach(sec => {
+        sec.items.forEach(it => {
+          if (it.count > 0 && it.id !== "theory-vocab") {
+            totalQ += it.count;
+            totalDone += getExerciseProgress(it.id, it.count).done;
+          }
+        });
+      });
+      return { totalDone, totalQ, pct: totalQ ? Math.round((totalDone / totalQ) * 100) : 0 };
+    }
+
+    // =========================================================================
+    // 4. UI HELPERS
+    // =========================================================================
+    function navigateTo(routeId) {
+      state.activeRoute = routeId;
+      toggleMobileSidebar(false);
+      renderSidebar();
+      renderMain();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function toggleMobileSidebar(forceState) {
+      const drawer = document.getElementById("sidebarDrawer");
+      const backdrop = document.getElementById("sidebarBackdrop");
+      const isOpen = !drawer.classList.contains("-translate-x-full");
+      const next = typeof forceState === "boolean" ? forceState : !isOpen;
+      if (next) {
+        drawer.classList.remove("-translate-x-full");
+        backdrop.classList.remove("hidden");
+      } else {
+        drawer.classList.add("-translate-x-full");
+        backdrop.classList.add("hidden");
+      }
+    }
+
+    let toastTimeout = null;
+    function showToast(msg, isSuccess = true) {
+      const banner = document.getElementById("toastBanner");
+      const inner = document.getElementById("toastInner");
+      const icon = document.getElementById("toastIcon");
+      const text = document.getElementById("toastText");
+      text.textContent = msg;
+      inner.className = `px-4 py-3 rounded-2xl shadow-xl font-extrabold text-sm flex items-center gap-2.5 text-white ${isSuccess ? "bg-teal-600" : "bg-rose-600"}`;
+      icon.className = `fa-solid ${isSuccess ? "fa-circle-check" : "fa-circle-xmark"} text-lg`;
+      banner.classList.remove("translate-y-20", "opacity-0");
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        banner.classList.add("translate-y-20", "opacity-0");
+      }, 2200);
+    }
+
+    function confirmResetProgress() {
+      const modal = document.getElementById("customModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      document.getElementById("modalConfirmBtn").onclick = () => {
+        state.xp = 0;
+        state.streak = 0;
+        state.solved = {};
+        state.writeBuilder = {};
+        saveState();
+        closeModal();
+        renderMain();
+        showToast("All Unit 6 progress reset.", true);
+      };
+    }
+
+    function closeModal() {
+      const modal = document.getElementById("customModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function speakWord(text) {
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = "en-US";
+        utter.rate = 0.92;
+        window.speechSynthesis.speak(utter);
+      }
+    }
+
+    function updateHeaderHUD() {
+      document.getElementById("xpDisplay").textContent = state.xp;
+      document.getElementById("streakDisplay").textContent = state.streak;
+      const tot = getTotalProgress();
+      document.getElementById("totalCompletedBadge").textContent = `${tot.totalDone}/${tot.totalQ}`;
+    }
+
+    function normalizeAnswer(str) {
+      return str
+        .toLowerCase()
+        .replace(/[’‘]/g, "'")
+        .replace(/[.,!?;:]/g, "")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    // =========================================================================
+    // 5. SIDEBAR NAVIGATION RENDERER
+    // =========================================================================
+    function renderSidebar() {
+      const nav = document.getElementById("sidebarNav");
+      let html = "";
+
+      MENU_SECTIONS.forEach(sec => {
+        if (sec.id === "home") {
+          const active = state.activeRoute === "home";
+          html += `
+            <button onclick="navigateTo('home')" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl font-extrabold text-sm transition ${active ? "bg-gradient-to-r from-teal-700 to-cyan-600 text-white shadow-md" : "bg-teal-50 hover:bg-teal-100 text-teal-950"}">
+              <span class="flex items-center gap-2.5">
+                <i class="fa-solid ${sec.icon}"></i> ${sec.title}
+              </span>
+              <span class="text-xs px-2 py-0.5 rounded-full ${active ? "bg-white/20" : "bg-teal-200/70 text-teal-900"}">Hub</span>
+            </button>
+          `;
+          return;
+        }
+
+        html += `
+          <div class="pt-1.5">
+            <div class="px-2.5 py-1 text-[11px] font-black uppercase tracking-wider text-gray-500 flex items-center gap-1.5">
+              <i class="fa-solid ${sec.icon} text-teal-600"></i>
+              <span>${sec.title}</span>
+            </div>
+            <div class="mt-1 space-y-1">
+        `;
+
+        sec.items.forEach(item => {
+          const isActive = state.activeRoute === item.id;
+          const isTheory = item.id.startsWith("theory-");
+          const prog = getExerciseProgress(item.id, item.count);
+          const isDone = !isTheory && item.count > 0 && prog.done === item.count;
+          html += `
+            <button onclick="navigateTo('${item.id}')" class="w-full text-left px-3 py-2 rounded-xl text-xs font-bold transition flex items-center justify-between gap-2 ${isActive ? "bg-teal-700 text-white shadow-sm" : "hover:bg-teal-50 text-gray-700"}">
+              <span class="truncate">${item.label}</span>
+              ${!isTheory && item.count > 0 ? `
+                <span class="shrink-0 text-[10px] font-extrabold px-1.5 py-0.5 rounded-md ${isActive ? "bg-white/20 text-white" : isDone ? "bg-emerald-100 text-emerald-700" : "bg-gray-100 text-gray-600"}">
+                  ${isDone ? '<i class="fa-solid fa-check"></i>' : `${prog.done}/${item.count}`}
+                </span>
+              ` : `<span class="shrink-0 text-[10px] px-1.5 py-0.5 rounded bg-amber-100 text-amber-800">Notes</span>`}
+            </button>
+          `;
+        });
+
+        html += `</div></div>`;
+      });
+
+      nav.innerHTML = html;
+    }
+
+    // =========================================================================
+    // 6. SHARED EXERCISE SHELL & SIBLING TABS
+    // =========================================================================
+    function renderExerciseShell(sectionTitle, exTitle, subtitle, exId, totalCount, bodyHtml) {
+      const parentSec = MENU_SECTIONS.find(s => s.items.some(i => i.id === exId));
+      const isTheory = exId.startsWith("theory-");
+      const prog = getExerciseProgress(exId, totalCount);
+
+      let siblingTabs = "";
+      if (parentSec) {
+        siblingTabs = `
+          <div class="flex flex-wrap gap-1.5 mb-5 bg-white/90 p-2 rounded-2xl border border-teal-200/80 shadow-xs">
+            <button onclick="navigateTo('home')" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-teal-100 text-teal-900 hover:bg-teal-200 transition">
+              <i class="fa-solid fa-house mr-1"></i>All Sections
+            </button>
+            ${parentSec.items.map(it => {
+              const active = it.id === exId;
+              const p = getExerciseProgress(it.id, it.count);
+              const itTheory = it.id.startsWith("theory-");
+              return `
+                <button onclick="navigateTo('${it.id}')" class="px-3 py-1.5 rounded-xl text-xs font-extrabold transition flex items-center gap-1.5 ${active ? "bg-teal-700 text-white shadow" : "bg-gray-50 hover:bg-teal-50 text-gray-700 border border-gray-200"}">
+                  <span>${it.label}</span>
+                  ${!itTheory && it.count > 0 ? `<span class="text-[10px] px-1.5 rounded-full ${active ? "bg-white/25" : "bg-gray-200 text-gray-700"}">${p.done}/${it.count}</span>` : ""}
+                </button>
+              `;
+            }).join("")}
+          </div>
+        `;
+      }
+
+      return `
+        <div class="animate-pop">
+          ${siblingTabs}
+          <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-md border-2 border-teal-200/90 mb-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <span class="inline-block text-xs font-black uppercase tracking-wider text-teal-800 bg-teal-50 border border-teal-200 px-2.5 py-1 rounded-lg mb-1.5">${sectionTitle}</span>
+                <h2 class="font-display text-xl sm:text-2xl font-extrabold text-gray-900">${exTitle}</h2>
+                <p class="text-sm text-gray-600 mt-1">${subtitle}</p>
+              </div>
+              ${!isTheory && totalCount > 0 ? `
+                <div class="bg-teal-50 border border-teal-200 rounded-2xl p-3 sm:min-w-[175px] shrink-0">
+                  <div class="flex items-center justify-between text-xs font-extrabold text-teal-950 mb-1.5">
+                    <span>Mastery</span>
+                    <span>${prog.done} / ${totalCount} (${prog.pct}%)</span>
+                  </div>
+                  <div class="w-full h-2.5 bg-teal-200/70 rounded-full overflow-hidden">
+                    <div class="h-full bg-gradient-to-r from-teal-500 to-emerald-500 transition-all duration-300" style="width: ${prog.pct}%"></div>
+                  </div>
+                </div>
+              ` : ""}
+            </div>
+          </div>
+          ${bodyHtml}
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 7. HOME / QUEST MAP VIEW
+    // =========================================================================
+    function renderHome() {
+      const tot = getTotalProgress();
+      let sectionCards = "";
+
+      MENU_SECTIONS.filter(s => s.id !== "home").forEach(sec => {
+        let secDone = 0, secTotal = 0;
+        sec.items.forEach(it => {
+          if (!it.id.startsWith("theory-") && it.count > 0) {
+            secTotal += it.count;
+            secDone += getExerciseProgress(it.id, it.count).done;
+          }
+        });
+        const secPct = secTotal ? Math.round((secDone / secTotal) * 100) : 100;
+
+        sectionCards += `
+          <div class="bg-white rounded-3xl p-5 shadow-md border-2 border-teal-200/80 hover:border-teal-400 transition flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <div class="flex items-center gap-2.5">
+                  <div class="w-10 h-10 rounded-2xl bg-teal-100 text-teal-800 flex items-center justify-center text-lg shadow-xs">
+                    <i class="fa-solid ${sec.icon}"></i>
+                  </div>
+                  <div>
+                    <h3 class="font-extrabold text-base text-gray-900">${sec.title}</h3>
+                    <p class="text-xs text-gray-500">${secTotal > 0 ? `${secDone}/${secTotal} questions solved` : "Reference & Study Guide"}</p>
+                  </div>
+                </div>
+                ${secTotal > 0 ? `<span class="text-xs font-black px-2.5 py-1 rounded-full ${secPct === 100 ? "bg-emerald-100 text-emerald-700" : "bg-amber-100 text-amber-800"}">${secPct}%</span>` : ""}
+              </div>
+
+              <div class="space-y-2 mt-4 max-h-80 overflow-y-auto pr-1">
+                ${sec.items.map(it => {
+                  const isTheory = it.id.startsWith("theory-");
+                  const p = getExerciseProgress(it.id, it.count);
+                  const done = !isTheory && it.count > 0 && p.done === it.count;
+                  return `
+                    <button onclick="navigateTo('${it.id}')" class="w-full group flex items-center justify-between p-2.5 rounded-2xl bg-teal-50/50 hover:bg-teal-700 hover:text-white border border-teal-200/70 hover:border-teal-700 transition text-left">
+                      <span class="text-xs sm:text-sm font-bold text-gray-800 group-hover:text-white pr-2">${it.label}</span>
+                      <div class="flex items-center gap-2 shrink-0">
+                        ${!isTheory && it.count > 0 ? `
+                          <span class="text-[11px] font-extrabold px-2 py-0.5 rounded-lg ${done ? "bg-emerald-500 text-white" : "bg-white text-gray-700 group-hover:bg-white/20 group-hover:text-white"}">
+                            ${p.done}/${it.count}
+                          </span>
+                        ` : `<span class="text-[11px] font-extrabold px-2 py-0.5 rounded-lg bg-amber-100 text-amber-800 group-hover:bg-white/20 group-hover:text-white">Study</span>`}
+                        <i class="fa-solid fa-arrow-right text-xs text-teal-600 group-hover:text-white group-hover:translate-x-0.5 transition"></i>
+                      </div>
+                    </button>
+                  `;
+                }).join("")}
+              </div>
+            </div>
+          </div>
+        `;
+      });
+
+      return `
+        <div class="animate-pop">
+          <!-- Hero Banner -->
+          <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-teal-900 via-teal-700 to-cyan-600 text-white p-6 sm:p-8 shadow-xl border-2 border-amber-400 mb-7">
+            <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+              <div class="max-w-2xl">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-200 text-xs font-extrabold uppercase tracking-wider mb-3">
+                  <i class="fa-solid fa-compass"></i> Grade 8 English • Global Success • Unit 6
+                </div>
+                <h2 class="font-display text-2xl sm:text-4xl font-extrabold leading-tight mb-2">Unit 6: Lifestyles</h2>
+                <p class="text-teal-100 text-sm sm:text-base leading-relaxed">
+                  Explore cultures, nomadic traditions, and modern learning! Pick <strong>any section</strong> below or from the sidebar menu to start practicing in whatever order you choose.
+                </p>
+                <div class="flex flex-wrap gap-2.5 mt-5">
+                  <button onclick="navigateTo('theory-vocab')" class="px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-teal-950 font-extrabold text-xs sm:text-sm shadow-md transition active:scale-95">
+                    <i class="fa-solid fa-book-open mr-1.5"></i>Study Theory &amp; Vocab
+                  </button>
+                  <button onclick="navigateTo('phon-ex1')" class="px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white border border-white/30 font-extrabold text-xs sm:text-sm transition active:scale-95">
+                    <i class="fa-solid fa-volume-high mr-1.5"></i>Phonetics (/br/ &amp; /pr/)
+                  </button>
+                  <button onclick="navigateTo('vocab-ex2')" class="px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white border border-white/30 font-extrabold text-xs sm:text-sm transition active:scale-95">
+                    <i class="fa-solid fa-bolt mr-1.5"></i>60-Question Vocab &amp; Grammar
+                  </button>
+                </div>
+              </div>
+
+              <!-- Progress Card -->
+              <div class="bg-black/25 backdrop-blur-xs rounded-2xl p-5 border border-amber-300/30 text-center min-w-[205px] shrink-0">
+                <p class="text-xs font-extrabold uppercase tracking-wider text-amber-200 mb-1">Unit 6 Mastery</p>
+                <div class="text-4xl font-black text-amber-300 my-1">${tot.pct}%</div>
+                <p class="text-xs text-white/90 font-bold mb-3">${tot.totalDone} of ${tot.totalQ} Exercises Done</p>
+                <div class="w-full h-3 bg-white/20 rounded-full overflow-hidden">
+                  <div class="h-full bg-amber-400 transition-all duration-500" style="width: ${tot.pct}%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Free-Choice Section Grid -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            ${sectionCards}
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 8. PART I: THEORY VIEWS
+    // =========================================================================
+    function renderTheoryVocab() {
+      const q = state.vocabSearch.toLowerCase().trim();
+      const filtered = THEORY_DATA.vocabulary.filter(v =>
+        v.word.toLowerCase().includes(q) || v.meaning.toLowerCase().includes(q)
+      );
+
+      const body = `
+        <div class="bg-white rounded-3xl p-5 shadow-md border border-teal-200 mb-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+            <h3 class="font-extrabold text-lg text-teal-800"><i class="fa-solid fa-language mr-2"></i>Unit 6 Core Vocabulary (${filtered.length}/38)</h3>
+            <div class="relative sm:w-72">
+              <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
+              <input type="text" value="${state.vocabSearch}" oninput="state.vocabSearch = this.value; renderMain();" placeholder="Search English or Vietnamese..." class="w-full pl-9 pr-3 py-2 rounded-xl border border-teal-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mb-5">
+            ${filtered.map(item => `
+              <div class="p-3.5 rounded-2xl bg-teal-50/50 border border-teal-200/80 hover:border-teal-400 transition flex items-start justify-between gap-2">
+                <div>
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <span class="font-extrabold text-gray-900 text-base">${item.word}</span>
+                    <span class="text-xs font-bold text-orange-700">${item.type}</span>
+                  </div>
+                  <div class="text-xs font-mono text-gray-500 mt-0.5">${item.ipa}</div>
+                  <div class="text-sm font-bold text-teal-800 mt-1">${item.meaning}</div>
+                </div>
+                <button onclick="speakWord('${item.word.replace(/'/g, "\\'")}')" class="p-2 rounded-xl bg-white hover:bg-teal-100 text-teal-700 border border-teal-200 transition shrink-0" title="Listen pronunciation">
+                  <i class="fa-solid fa-volume-high"></i>
+                </button>
+              </div>
+            `).join("")}
+          </div>
+
+          <!-- Grammar/Usage Notes from Worksheet -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-3 border-t border-teal-100">
+            <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-sm">
+              <div class="font-extrabold text-amber-900 mb-1"><i class="fa-solid fa-star text-amber-500 mr-1.5"></i>Note 1: in the habit of + V-ing</div>
+              <p class="text-gray-700 text-xs sm:text-sm">Theo sau cụm từ <strong>in the habit of</strong> là động từ thêm đuôi <strong>-ing</strong> (có thói quen làm gì).<br><em>E.g.: Some people are in the habit of having breakfast on the street.</em></p>
+            </div>
+            <div class="p-4 rounded-2xl bg-sky-50 border border-sky-200 text-sm">
+              <div class="font-extrabold text-sky-900 mb-1"><i class="fa-solid fa-star text-sky-500 mr-1.5"></i>Note 2: be + in a hurry</div>
+              <p class="text-gray-700 text-xs sm:text-sm">Cụm từ <strong>in a hurry</strong> thường đứng sau động từ <strong>to be</strong> (đang vội vàng).<br><em>E.g.: She can't talk to her daughter because she is in a hurry.</em></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-3xl p-5 shadow-md border border-teal-200">
+          <h3 class="font-extrabold text-lg text-teal-800 mb-3"><i class="fa-solid fa-table mr-2"></i>Word Formation Table</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm text-left border-collapse">
+              <thead>
+                <tr class="bg-teal-100 text-teal-950 font-extrabold">
+                  <th class="p-3 rounded-tl-xl">Verb</th>
+                  <th class="p-3">Noun</th>
+                  <th class="p-3">Adjective</th>
+                  <th class="p-3 rounded-tr-xl">Adverb</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-teal-100">
+                ${THEORY_DATA.wordForms.map(wf => `
+                  <tr class="hover:bg-teal-50/50">
+                    <td class="p-3 font-bold text-gray-800">${wf.verb}</td>
+                    <td class="p-3 font-bold text-blue-800">${wf.noun}</td>
+                    <td class="p-3 font-bold text-emerald-800">${wf.adj}</td>
+                    <td class="p-3 font-bold text-purple-800">${wf.adv}</td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+      return renderExerciseShell("Part I. Theory", "A. Vocabulary, Usage Notes & Word Forms", "Tap the audio icon to listen to pronunciation or search any term.", "theory-vocab", 0, body);
+    }
+
+    function renderTheoryGrammar() {
+      const body = `
+        <div class="space-y-5">
+          <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-md border border-teal-200">
+            <h3 class="font-extrabold text-lg text-teal-800 mb-3">1. Future Simple Tense (Thì tương lai đơn)</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-4 text-sm">
+              <div class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200">
+                <div class="font-extrabold text-emerald-900">Khẳng định (+)</div>
+                <div class="font-mono font-bold text-emerald-800 mt-1">S + will + Vo</div>
+                <div class="text-xs text-gray-600 mt-1">We will go to the Ethnology Museum.</div>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-rose-50 border border-rose-200">
+                <div class="font-extrabold text-rose-900">Phủ định (-)</div>
+                <div class="font-mono font-bold text-rose-800 mt-1">S + will not (won't) + Vo</div>
+                <div class="text-xs text-gray-600 mt-1">She won't attend the festival tomorrow.</div>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-sky-50 border border-sky-200">
+                <div class="font-extrabold text-sky-900">Nghi vấn (?)</div>
+                <div class="font-mono font-bold text-sky-800 mt-1">Will + S + Vo?</div>
+                <div class="text-xs text-gray-600 mt-1">Will he join the tribal dance?</div>
+              </div>
+            </div>
+            <div class="p-4 rounded-2xl bg-teal-50/60 border border-teal-200 text-sm space-y-1.5 text-gray-700">
+              <div><strong>Cách dùng:</strong> Diễn tả sự việc sẽ xảy ra trong tương lai; quyết định tại thời điểm nói; dự đoán (<em>I think...</em>); lời yêu cầu/đề nghị; lời hứa (<em>I promise...</em>); mệnh đề chính câu điều kiện loại 1.</div>
+              <div><strong>Dấu hiệu nhận biết:</strong> <em>soon, tomorrow, in the future, next week / month / year...</em></div>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-md border border-teal-200">
+            <h3 class="font-extrabold text-lg text-teal-800 mb-3">2. First Conditional Sentence (Câu điều kiện loại 1)</h3>
+            <div class="p-4 rounded-2xl bg-amber-50 border-2 border-amber-300 text-center mb-4">
+              <div class="font-mono text-sm sm:text-base font-black text-amber-950">
+                If + S + V(s/es) [Hiện tại đơn] , S + will / won't + Vo [Tương lai đơn]
+              </div>
+              <div class="text-xs text-amber-800 mt-1">E.g.: If the baby is hungry, he will cry.</div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+              <div class="p-4 rounded-2xl bg-gray-50 border border-gray-200">
+                <h4 class="font-extrabold text-gray-900 mb-2">Cách dùng chính</h4>
+                <ul class="list-disc pl-5 space-y-1 text-gray-700">
+                  <li>Dự đoán hành động/sự việc có thể xảy ra ở hiện tại hoặc tương lai.</li>
+                  <li>Đưa ra lời đề nghị hoặc gợi ý.</li>
+                  <li>Đưa ra lời cảnh báo hoặc đe dọa.</li>
+                </ul>
+              </div>
+              <div class="p-4 rounded-2xl bg-orange-50/70 border border-orange-200">
+                <h4 class="font-extrabold text-orange-900 mb-2">Lưu ý quan trọng (Notes)</h4>
+                <ul class="list-disc pl-5 space-y-1 text-gray-700">
+                  <li>Mệnh đề chính đứng trước thì <strong>không cần dấu phẩy</strong>: <em>You will finish the report if you keep working.</em></li>
+                  <li>Có thể dùng động từ khuyết thiếu (<em>can, may, must...</em>) ở mệnh đề chính.</li>
+                  <li><strong>Unless = If ... not</strong> (Trừ khi): <em>You will fail the test unless you study harder.</em></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+      return renderExerciseShell("Part I. Theory", "B. Grammar: Future Simple & First Conditional", "Formulas, usages, time markers, and Unless transformations.", "theory-grammar", 0, body);
+    }
+
+    function renderTheoryPron() {
+      const body = `
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="bg-white rounded-3xl p-6 shadow-md border-2 border-teal-300">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-3xl font-black text-teal-700">/br/ = /b/ + /r/</span>
+              <span class="text-xs font-extrabold px-3 py-1 rounded-full bg-teal-100 text-teal-800">Hữu thanh (Rung họng)</span>
+            </div>
+            <p class="text-sm text-gray-700 mb-3">Mím nhẹ hai môi bật âm <strong>/b/</strong> (dây thanh rung), sau đó cong đầu lưỡi phát âm <strong>/r/</strong>.</p>
+            <div class="p-3.5 rounded-2xl bg-teal-50 border border-teal-200">
+              <div class="text-xs font-extrabold uppercase text-teal-800 mb-2">Ví dụ từ vựng:</div>
+              <div class="flex flex-wrap gap-2">
+                ${["bride", "brilliant", "library", "bracelet", "brother", "breakfast"].map(w => `
+                  <button onclick="speakWord('${w}')" class="px-3 py-1.5 rounded-xl bg-white hover:bg-teal-100 border border-teal-300 text-xs font-extrabold text-teal-950">
+                    <i class="fa-solid fa-volume-high mr-1 text-teal-600"></i>${w}
+                  </button>
+                `).join("")}
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-3xl p-6 shadow-md border-2 border-orange-300">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-3xl font-black text-orange-700">/pr/ = /p/ + /r/</span>
+              <span class="text-xs font-extrabold px-3 py-1 rounded-full bg-orange-100 text-orange-800">Vô thanh (Không rung họng)</span>
+            </div>
+            <p class="text-sm text-gray-700 mb-3">Mím nhẹ hai môi bật luồng hơi <strong>/p/</strong> (dây thanh không rung), nối tiếp sang âm <strong>/r/</strong>.</p>
+            <div class="p-3.5 rounded-2xl bg-orange-50 border border-orange-200">
+              <div class="text-xs font-extrabold uppercase text-orange-800 mb-2">Ví dụ từ vựng:</div>
+              <div class="flex flex-wrap gap-2">
+                ${["prize", "problem", "apricot", "pretty", "princess", "present"].map(w => `
+                  <button onclick="speakWord('${w}')" class="px-3 py-1.5 rounded-xl bg-white hover:bg-orange-100 border border-orange-300 text-xs font-extrabold text-orange-950">
+                    <i class="fa-solid fa-volume-high mr-1 text-orange-600"></i>${w}
+                  </button>
+                `).join("")}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+      return renderExerciseShell("Part I. Theory", "C. Pronunciation: Clusters /br/ and /pr/", "Compare voiced /br/ and voiceless /pr/ consonant clusters.", "theory-pron", 0, body);
+    }
+
+    // =========================================================================
+    // 9. PART II-A: PHONETICS EXERCISES
+    // =========================================================================
+    function renderPhonEx1() {
+      const brWords = PHONETICS_EX1.filter(w => state.solved[`phon-ex1:${w.id}`]?.correct && w.ans === "br");
+      const prWords = PHONETICS_EX1.filter(w => state.solved[`phon-ex1:${w.id}`]?.correct && w.ans === "pr");
+
+      const body = `
+        <div class="bg-white rounded-3xl p-5 shadow-md border border-teal-200 mb-5">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-teal-800 mb-3">
+            Tap any word below, then click the <span class="text-teal-700 underline">/br/</span> or <span class="text-orange-700 underline">/pr/</span> bucket!
+          </div>
+          <div class="flex flex-wrap gap-2 mb-5">
+            ${PHONETICS_EX1.map(item => {
+              const rec = state.solved[`phon-ex1:${item.id}`];
+              const isSelected = state.selectedPhonWordId === item.id;
+              if (rec?.correct) {
+                return `<span class="px-3 py-1.5 rounded-xl bg-gray-100 text-gray-400 text-xs font-bold line-through">${item.word}</span>`;
+              }
+              return `
+                <button onclick="state.selectedPhonWordId = ${item.id}; speakWord('${item.word}'); renderMain();" class="px-3.5 py-2 rounded-xl border-2 text-xs sm:text-sm font-extrabold transition flex items-center gap-1.5 ${isSelected ? "bg-amber-400 border-amber-500 text-teal-950 shadow-sm scale-105" : "bg-teal-50/70 hover:bg-teal-100 border-teal-200 text-gray-800"}">
+                  <span>${item.word}</span>
+                  <i class="fa-solid fa-volume-high text-[10px] opacity-60"></i>
+                </button>
+              `;
+            }).join("")}
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- /br/ Column -->
+            <div onclick="classifyPhon1Word('br')" class="cursor-pointer rounded-2xl p-4 bg-teal-50/80 hover:bg-teal-100/80 border-2 border-teal-400 transition min-h-[180px]">
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xl font-black text-teal-800">/br/ Column</span>
+                <span class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-teal-600 text-white">+ Drop Selected Here (${brWords.length}/10)</span>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                ${brWords.map(w => `
+                  <span class="px-3 py-1.5 rounded-xl bg-white border border-teal-300 text-xs font-extrabold text-teal-900 shadow-2xs">
+                    ${w.word} <span class="font-mono text-gray-400 font-normal">${w.ipa}</span>
+                  </span>
+                `).join("")}
+              </div>
+            </div>
+
+            <!-- /pr/ Column -->
+            <div onclick="classifyPhon1Word('pr')" class="cursor-pointer rounded-2xl p-4 bg-orange-50/80 hover:bg-orange-100/80 border-2 border-orange-400 transition min-h-[180px]">
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xl font-black text-orange-800">/pr/ Column</span>
+                <span class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-orange-600 text-white">+ Drop Selected Here (${prWords.length}/10)</span>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                ${prWords.map(w => `
+                  <span class="px-3 py-1.5 rounded-xl bg-white border border-orange-300 text-xs font-extrabold text-orange-900 shadow-2xs">
+                    ${w.word} <span class="font-mono text-gray-400 font-normal">${w.ipa}</span>
+                  </span>
+                `).join("")}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+      return renderExerciseShell("Part II-A. Phonetics", "Exercise 1: Sort Words into /br/ and /pr/ Columns", "Select a word from the word bank and click the matching sound column.", "phon-ex1", 20, body);
+    }
+
+    function classifyPhon1Word(bucket) {
+      const item = PHONETICS_EX1.find(w => w.id === state.selectedPhonWordId);
+      if (!item) return;
+      const isCorrect = item.ans === bucket;
+      recordAnswer("phon-ex1", item.id, isCorrect, bucket);
+      if (isCorrect) {
+        const next = PHONETICS_EX1.find(w => !state.solved[`phon-ex1:${w.id}`]?.correct);
+        if (next) state.selectedPhonWordId = next.id;
+      }
+      renderMain();
+    }
+
+    function renderPhonEx2() {
+      const body = `
+        <div class="space-y-3.5">
+          ${PHONETICS_EX2.map(item => {
+            const rec = state.solved[`phon-ex2:${item.id}`];
+            const expectedPattern = item.targets.map(t => `${t.word} (${t.sound === "br" ? "single /br/" : "double /pr/"})`).join(" & ");
+            // Format sentence with underlines when solved
+            let displayHtml = item.text;
+            item.targets.forEach(t => {
+              const cls = rec?.correct
+                ? (t.sound === "br" ? "single-underline text-teal-700 font-black" : "double-underline text-orange-700 font-black")
+                : "bg-amber-100 text-amber-950 px-1.5 py-0.5 rounded font-black border-b-2 border-amber-500";
+              displayHtml = displayHtml.replace(t.word, `<span class="${cls}">${t.word}</span>`);
+            });
+
+            return `
+              <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-xs border ${rec ? (rec.correct ? "border-emerald-300 bg-emerald-50/15" : "border-rose-300 bg-rose-50/15") : "border-teal-200"}">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+                  <div class="text-base sm:text-lg font-bold text-gray-800">
+                    <span class="inline-block w-7 h-7 rounded-lg bg-teal-100 text-teal-900 text-xs font-black text-center leading-7 mr-2">${item.id}</span>
+                    ${displayHtml}
+                    <button onclick="speakWord('${item.text.replace(/'/g, "\\'")}')" class="ml-2 text-xs px-2 py-1 rounded-lg bg-gray-100 hover:bg-teal-100 text-gray-600" title="Listen sentence">
+                      <i class="fa-solid fa-volume-high"></i>
+                    </button>
+                  </div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <button onclick="recordAnswer('phon-ex2', ${item.id}, '${item.targets[0].sound}' === 'br', 'br'); renderMain();" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold border-2 transition ${rec && rec.userVal === 'br' ? (item.targets[0].sound === 'br' ? 'bg-teal-600 border-teal-600 text-white' : 'bg-rose-600 border-rose-600 text-white') : 'bg-white hover:bg-teal-50 border-teal-300 text-teal-800'}">
+                      <span class="single-underline">Single</span> /br/
+                    </button>
+                    <button onclick="recordAnswer('phon-ex2', ${item.id}, '${item.targets[0].sound}' === 'pr', 'pr'); renderMain();" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold border-2 transition ${rec && rec.userVal === 'pr' ? (item.targets[0].sound === 'pr' ? 'bg-teal-600 border-teal-600 text-white' : 'bg-rose-600 border-rose-600 text-white') : 'bg-white hover:bg-orange-50 border-orange-300 text-orange-800'}">
+                      <span class="double-underline">Double</span> /pr/
+                    </button>
+                  </div>
+                </div>
+                ${rec ? `
+                  <div class="mt-3 pt-2.5 border-t border-gray-100 text-xs sm:text-sm text-gray-700">
+                    <i class="fa-solid fa-lightbulb text-amber-500 mr-1.5"></i>${item.exp}
+                  </div>
+                ` : ""}
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `;
+      return renderExerciseShell("Part II-A. Phonetics", "Exercise 2: Single Underline /br/ vs Double Underline /pr/", "Identify whether the highlighted word(s) contain /br/ (single underline) or /pr/ (double underline), then click the speaker to read aloud.", "phon-ex2", 8, body);
+    }
+
+    function renderMCQList(exKey, items, renderPromptFn) {
+      const letters = ["A", "B", "C", "D"];
+      return `
+        <div class="space-y-4">
+          ${items.map(item => {
+            const rec = state.solved[`${exKey}:${item.id}`];
+            return `
+              <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-xs border ${rec ? (rec.correct ? "border-emerald-300" : "border-rose-300") : "border-teal-200"}">
+                <div class="mb-3 flex items-start gap-2.5">
+                  <span class="shrink-0 w-7 h-7 rounded-lg bg-teal-100 text-teal-900 text-xs font-black flex items-center justify-center mt-0.5">${item.id}</span>
+                  <div class="text-base font-bold text-gray-900 whitespace-pre-line">${renderPromptFn(item)}</div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  ${item.options.map((opt, oIdx) => {
+                    let btnClass = "bg-gray-50 hover:bg-teal-50 border-gray-200 text-gray-800";
+                    if (rec) {
+                      if (oIdx === item.ans) {
+                        btnClass = "bg-emerald-600 border-emerald-600 text-white shadow-xs";
+                      } else if (oIdx === rec.userVal && !rec.correct) {
+                        btnClass = "bg-rose-600 border-rose-600 text-white";
+                      } else {
+                        btnClass = "bg-gray-50 border-gray-200 text-gray-400";
+                      }
+                    }
+                    return `
+                      <button onclick="recordAnswer('${exKey}', ${item.id}, ${oIdx === item.ans}, ${oIdx}); renderMain();" class="p-3 rounded-xl border-2 text-left text-sm font-bold transition flex items-center gap-2.5 ${btnClass}">
+                        <span class="w-6 h-6 rounded-lg flex items-center justify-center text-xs font-black shrink-0 ${rec && (oIdx === item.ans || oIdx === rec.userVal) ? "bg-white/25 text-white" : "bg-white border border-gray-300 text-gray-700"}">${letters[oIdx]}</span>
+                        <span>${opt}</span>
+                      </button>
+                    `;
+                  }).join("")}
+                </div>
+                ${rec && item.exp ? `
+                  <div class="mt-3 p-3 rounded-xl text-xs sm:text-sm ${rec.correct ? "bg-emerald-50 text-emerald-900 border border-emerald-200" : "bg-amber-50 text-amber-950 border border-amber-200"}">
+                    <i class="fa-solid fa-lightbulb text-amber-500 mr-1.5"></i>${item.exp}
+                  </div>
+                ` : ""}
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `;
+    }
+
+    function renderPhonEx3() {
+      const body = renderMCQList("phon-ex3", PHONETICS_EX3, () => "Choose the word whose underlined part is pronounced differently:");
+      return renderExerciseShell("Part II-A. Phonetics", "Exercise 3: Odd One Out (Pronunciation)", "Select the word (A, B, C, or D) with a different underlined sound.", "phon-ex3", 10, body);
+    }
+
+    function renderPhonEx4() {
+      const body = renderMCQList("phon-ex4", PHONETICS_EX4, () => "Choose the word whose main stress is placed differently:");
+      return renderExerciseShell("Part II-A. Phonetics", "Exercise 4: Word Stress Pattern", "Select the word (A, B, C, or D) with a different primary stress position.", "phon-ex4", 10, body);
+    }
+
+    // =========================================================================
+    // 10. PART II-B: VOCABULARY & GRAMMAR EXERCISES
+    // =========================================================================
+    function renderVocabEx1() {
+      const usedLetters = {};
+      VOCAB_EX1.prompts.forEach(p => {
+        const rec = state.solved[`vocab-ex1:${p.id}`];
+        if (rec?.correct) usedLetters[rec.userVal] = p.id;
+      });
+
+      const body = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <div class="lg:col-span-6 space-y-3">
+            ${VOCAB_EX1.prompts.map(p => {
+              const rec = state.solved[`vocab-ex1:${p.id}`];
+              const isSelected = state.selectedVocab1Slot === p.id;
+              return `
+                <div onclick="state.selectedVocab1Slot = ${p.id}; renderMain();" class="cursor-pointer bg-white rounded-2xl p-4 border-2 transition ${isSelected ? "border-teal-600 ring-2 ring-teal-200" : rec?.correct ? "border-emerald-300" : "border-teal-200 hover:border-teal-400"}">
+                  <div class="flex items-center justify-between">
+                    <span class="font-extrabold text-base text-gray-900">
+                      <span class="inline-block w-6 h-6 rounded-lg bg-teal-100 text-teal-900 text-xs font-black text-center leading-6 mr-2">${p.id}</span>
+                      ${p.word}
+                    </span>
+                    ${rec?.correct ? `<span class="px-2.5 py-0.5 rounded-lg bg-emerald-600 text-white text-xs font-black">${rec.userVal}</span>` : ""}
+                  </div>
+                  <div class="mt-2 pl-8">
+                    ${rec?.correct ? `
+                      <div class="text-xs sm:text-sm font-bold text-emerald-800">${VOCAB_EX1.defs[rec.userVal]}</div>
+                    ` : `
+                      <div class="text-xs font-extrabold ${isSelected ? "text-teal-700" : "text-gray-400"}">
+                        ${isSelected ? "👉 Click its matching definition (A–F) on the right" : "Click to select #" + p.id}
+                      </div>
+                    `}
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+
+          <div class="lg:col-span-6">
+            <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-md border-2 border-teal-200">
+              <h3 class="font-extrabold text-sm uppercase tracking-wider text-teal-800 mb-3">
+                Definitions (A–F) for Term #${state.selectedVocab1Slot}
+              </h3>
+              <div class="space-y-2">
+                ${Object.entries(VOCAB_EX1.defs).map(([letter, text]) => {
+                  const used = usedLetters[letter];
+                  return `
+                    <button ${used ? "disabled" : ""} onclick="matchVocabEx1('${letter}')" class="w-full text-left p-3 rounded-xl border-2 text-xs sm:text-sm font-bold transition flex items-start gap-2.5 ${used ? "bg-gray-100 border-gray-200 text-gray-400 opacity-60 cursor-not-allowed" : "bg-teal-50/50 hover:bg-teal-700 hover:text-white hover:border-teal-700 border-teal-200 text-gray-800"}">
+                      <span class="w-6 h-6 rounded-lg bg-white text-teal-800 border border-teal-300 flex items-center justify-center font-black text-xs shrink-0">${letter}</span>
+                      <span>${text}</span>
+                    </button>
+                  `;
+                }).join("")}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+      return renderExerciseShell("Part II-B. Vocabulary & Grammar", "Exercise 1: Match Words & Phrases with Meanings", "Click a word on the left, then click its definition (A–F) on the right.", "vocab-ex1", 6, body);
+    }
+
+    function matchVocabEx1(letter) {
+      const slotId = state.selectedVocab1Slot;
+      const item = VOCAB_EX1.prompts.find(p => p.id === slotId);
+      if (!item) return;
+      const isCorrect = item.ans === letter;
+      recordAnswer("vocab-ex1", slotId, isCorrect, letter);
+      if (isCorrect) {
+        const next = VOCAB_EX1.prompts.find(p => !state.solved[`vocab-ex1:${p.id}`]?.correct);
+        if (next) state.selectedVocab1Slot = next.id;
+      }
+      renderMain();
+    }
+
+    function renderVocabEx2() {
+      const ranges = [
+        { label: "Round 1: Q1–15", start: 0, end: 15 },
+        { label: "Round 2: Q16–30", start: 15, end: 30 },
+        { label: "Round 3: Q31–45", start: 30, end: 45 },
+        { label: "Round 4: Q46–60", start: 45, end: 60 },
+        { label: "All 60 Questions", start: 0, end: 60 }
+      ];
+      const curRange = ranges[state.vocabEx2Page] || ranges[0];
+      const slice = VOCAB_EX2.slice(curRange.start, curRange.end).map(item => ({
+        id: item.id,
+        q: item.q,
+        options: item.opts,
+        ans: item.ans,
+        exp: item.exp
+      }));
+
+      const filterBar = `
+        <div class="flex flex-wrap gap-2 mb-5">
+          ${ranges.map((r, i) => {
+            let subDone = 0;
+            for (let q = r.start + 1; q <= r.end; q++) {
+              if (state.solved[`vocab-ex2:${q}`]?.correct) subDone++;
+            }
+            const totalInSlice = r.end - r.start;
+            const active = state.vocabEx2Page === i;
+            return `
+              <button onclick="state.vocabEx2Page = ${i}; renderMain();" class="px-3.5 py-2 rounded-xl text-xs font-extrabold border transition flex items-center gap-1.5 ${active ? "bg-amber-400 text-teal-950 border-amber-500 shadow" : "bg-white hover:bg-teal-50 text-gray-700 border-teal-200"}">
+                <span>${r.label}</span>
+                <span class="px-1.5 py-0.5 rounded-md text-[10px] ${active ? "bg-black/15" : "bg-gray-100"}">${subDone}/${totalInSlice}</span>
+              </button>
+            `;
+          }).join("")}
+        </div>
+      `;
+
+      const body = filterBar + renderMCQList("vocab-ex2", slice, item => item.q);
+      return renderExerciseShell("Part II-B. Vocabulary & Grammar", "Exercise 2: 60 Multiple-Choice Questions", "Play in 15-question rounds or display all 60 questions together.", "vocab-ex2", 60, body);
+    }
+
+    function renderVocabEx3() {
+      const body = `
+        <div class="bg-white rounded-2xl p-4 shadow-xs border border-teal-200 mb-5">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-teal-800 mb-2">Verb Word Bank (Change to the correct tense/form):</div>
+          <div class="flex flex-wrap gap-2">
+            ${VOCAB_EX3.bank.map(v => `<span class="px-3 py-1 rounded-xl bg-teal-50 border border-teal-200 text-xs sm:text-sm font-extrabold text-teal-950">${v}</span>`).join("")}
+          </div>
+        </div>
+        <div class="space-y-3.5">
+          ${VOCAB_EX3.items.map(item => {
+            const rec = state.solved[`vocab-ex3:${item.id}`];
+            const val = rec?.userVal || "";
+            return `
+              <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-xs border ${rec?.correct ? "border-emerald-300 bg-emerald-50/15" : "border-teal-200"}">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div class="text-sm sm:text-base font-bold text-gray-800">
+                    <span class="inline-block w-6 h-6 rounded-lg bg-teal-100 text-teal-900 text-xs font-black text-center leading-6 mr-2">${item.id}</span>
+                    ${item.before}
+                    <input id="v3_in_${item.id}" type="text" value="${val.replace(/"/g, "&quot;")}" placeholder="verb form..." class="inline-block w-36 px-3 py-1.5 mx-1 rounded-xl border-2 border-teal-300 text-sm font-extrabold text-teal-900 focus:outline-none focus:ring-2 focus:ring-teal-500" />
+                    ${item.after}
+                  </div>
+                  <button onclick="checkVocabEx3(${item.id})" class="px-4 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-extrabold shadow shrink-0 transition">
+                    Check
+                  </button>
+                </div>
+                ${rec ? `
+                  <div class="mt-2.5 p-2.5 rounded-xl text-xs sm:text-sm ${rec.correct ? "bg-emerald-50 text-emerald-900 border border-emerald-200" : "bg-amber-50 text-amber-950 border border-amber-200"}">
+                    <strong>Answer: ${item.ans[0]}</strong> — ${item.exp}
+                  </div>
+                ` : ""}
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `;
+      return renderExerciseShell("Part II-B. Vocabulary & Grammar", "Exercise 3: Complete Sentences with Given Verbs", "Type the correct form of the appropriate verb from the box into each blank.", "vocab-ex3", 10, body);
+    }
+
+    function checkVocabEx3(id) {
+      const item = VOCAB_EX3.items.find(x => x.id === id);
+      const val = (document.getElementById(`v3_in_${id}`)?.value || "").trim();
+      if (!val) { showToast("Type a verb form first!", false); return; }
+      const isCorrect = item.ans.map(a => a.toLowerCase()).includes(val.toLowerCase());
+      recordAnswer("vocab-ex3", id, isCorrect, val);
+      renderMain();
+    }
+
+    function renderVocabEx4() {
+      const body = renderMCQList("vocab-ex4", VOCAB_EX4, item => `Choose the word(s) CLOSEST in meaning to the underlined part:<br><span class="font-normal text-gray-700 mt-1 inline-block">${item.q}</span>`);
+      return renderExerciseShell("Part II-B. Vocabulary & Grammar", "Exercise 4: Synonyms (CLOSEST in Meaning)", "Select the word or phrase closest in meaning to the underlined part.", "vocab-ex4", 5, body);
+    }
+
+    function renderVocabEx5() {
+      const body = renderMCQList("vocab-ex5", VOCAB_EX5, item => `Choose the word(s) OPPOSITE in meaning to the underlined part:<br><span class="font-normal text-gray-700 mt-1 inline-block">${item.q}</span>`);
+      return renderExerciseShell("Part II-B. Vocabulary & Grammar", "Exercise 5: Antonyms (OPPOSITE in Meaning)", "Select the word or phrase opposite in meaning to the underlined part.", "vocab-ex5", 5, body);
+    }
+
+    function renderSingleBlankExercise(exKey, sectionTitle, exTitle, subtitle, list) {
+      const body = `
+        <div class="space-y-3.5">
+          ${list.map(item => {
+            const rec = state.solved[`${exKey}:${item.id}`];
+            const val = rec?.userVal || "";
+            return `
+              <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-xs border ${rec?.correct ? "border-emerald-300 bg-emerald-50/15" : "border-teal-200"}">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div class="text-sm sm:text-base font-bold text-gray-800 leading-relaxed">
+                    <span class="inline-block w-6 h-6 rounded-lg bg-teal-100 text-teal-900 text-xs font-black text-center leading-6 mr-2">${item.id}</span>
+                    ${item.before}
+                    <input id="sb_${exKey}_${item.id}" type="text" value="${val.replace(/"/g, "&quot;")}" placeholder="type here..." class="inline-block w-40 px-3 py-1.5 mx-1 rounded-xl border-2 border-teal-300 text-sm font-extrabold text-teal-900 focus:outline-none focus:ring-2 focus:ring-teal-500" />
+                    ${item.after}
+                    ${item.cue ? `<span class="ml-1.5 px-2 py-0.5 rounded-md bg-amber-100 text-amber-900 font-black text-xs">${item.cue}</span>` : ""}
+                  </div>
+                  <button onclick="checkSingleBlank('${exKey}', ${item.id})" class="px-4 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-extrabold shadow shrink-0 transition">
+                    Check
+                  </button>
+                </div>
+                ${rec ? `
+                  <div class="mt-2.5 p-2.5 rounded-xl text-xs sm:text-sm ${rec.correct ? "bg-emerald-50 text-emerald-900 border border-emerald-200" : "bg-amber-50 text-amber-950 border border-amber-200"}">
+                    <strong>Correct Answer: ${item.ans[0]}</strong> — ${item.exp}
+                  </div>
+                ` : ""}
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `;
+      return renderExerciseShell(sectionTitle, exTitle, subtitle, exKey, list.length, body);
+    }
+
+    function checkSingleBlank(exKey, id) {
+      const list = exKey === "vocab-ex6" ? VOCAB_EX6 : VOCAB_EX7;
+      const item = list.find(x => x.id === id);
+      const val = (document.getElementById(`sb_${exKey}_${id}`)?.value || "").trim();
+      if (!val) { showToast("Please type your answer first!", false); return; }
+      const normUser = normalizeAnswer(val);
+      const isCorrect = item.ans.map(normalizeAnswer).includes(normUser);
+      recordAnswer(exKey, id, isCorrect, val);
+      renderMain();
+    }
+
+    function renderVocabEx6() {
+      return renderSingleBlankExercise(
+        "vocab-ex6",
+        "Part II-B. Vocabulary & Grammar",
+        "Exercise 6: Word Formation (15 Sentences)",
+        "Fill in each blank with the correct form of the word given in brackets.",
+        VOCAB_EX6
+      );
+    }
+
+    function renderVocabEx7() {
+      return renderSingleBlankExercise(
+        "vocab-ex7",
+        "Part II-B. Vocabulary & Grammar",
+        "Exercise 7: Future Simple Tense (10 Sentences)",
+        "Put the verbs in brackets into the Future Simple tense (will / won't + Vo).",
+        VOCAB_EX7
+      );
+    }
+
+    function renderVocabEx8() {
+      const body = `
+        <div class="space-y-3.5">
+          ${VOCAB_EX8.map(item => {
+            const rec = state.solved[`vocab-ex8:${item.id}`];
+            const v1 = rec?.userVal?.v1 || "";
+            const v2 = rec?.userVal?.v2 || "";
+            return `
+              <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-xs border ${rec?.correct ? "border-emerald-300 bg-emerald-50/15" : "border-teal-200"}">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                  <div class="text-sm sm:text-base font-bold text-gray-800 leading-relaxed">
+                    <span class="inline-block w-6 h-6 rounded-lg bg-teal-100 text-teal-900 text-xs font-black text-center leading-6 mr-2">${item.id}</span>
+                    ${item.p1}
+                    <input id="v8_1_${item.id}" type="text" value="${v1.replace(/"/g, "&quot;")}" placeholder="If-clause..." class="inline-block w-32 px-2.5 py-1.5 mx-1 rounded-xl border-2 border-teal-300 text-sm font-extrabold text-teal-900 focus:outline-none focus:ring-2 focus:ring-teal-500" />
+                    ${item.p2}
+                    <input id="v8_2_${item.id}" type="text" value="${v2.replace(/"/g, "&quot;")}" placeholder="Main clause..." class="inline-block w-32 px-2.5 py-1.5 mx-1 rounded-xl border-2 border-amber-300 text-sm font-extrabold text-amber-950 focus:outline-none focus:ring-2 focus:ring-amber-500" />
+                    ${item.p3}
+                    <span class="ml-1.5 px-2 py-0.5 rounded-md bg-teal-50 border border-teal-200 text-teal-800 font-black text-xs">${item.cue}</span>
+                  </div>
+                  <button onclick="checkVocabEx8(${item.id})" class="px-4 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-extrabold shadow shrink-0 transition">
+                    Check
+                  </button>
+                </div>
+                ${rec ? `
+                  <div class="mt-2.5 p-2.5 rounded-xl text-xs sm:text-sm ${rec.correct ? "bg-emerald-50 text-emerald-900 border border-emerald-200" : "bg-amber-50 text-amber-950 border border-amber-200"}">
+                    <strong>Answer: ${item.ans1[0]} / ${item.ans2[0]}</strong> — ${item.exp}
+                  </div>
+                ` : ""}
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `;
+      return renderExerciseShell("Part II-B. Vocabulary & Grammar", "Exercise 8: First Conditional Verb Forms", "Complete both blanks using Present Simple (If-clause) and Future Simple (Main clause).", "vocab-ex8", 10, body);
+    }
+
+    function checkVocabEx8(id) {
+      const item = VOCAB_EX8.find(x => x.id === id);
+      const v1 = (document.getElementById(`v8_1_${id}`)?.value || "").trim();
+      const v2 = (document.getElementById(`v8_2_${id}`)?.value || "").trim();
+      if (!v1 || !v2) { showToast("Fill in both blanks first!", false); return; }
+      const ok1 = item.ans1.map(normalizeAnswer).includes(normalizeAnswer(v1));
+      const ok2 = item.ans2.map(normalizeAnswer).includes(normalizeAnswer(v2));
+      recordAnswer("vocab-ex8", id, ok1 && ok2, { v1, v2 });
+      renderMain();
+    }
+
+    function renderVocabEx9() {
+      const body = `
+        <div class="space-y-3.5">
+          ${VOCAB_EX9.map(item => {
+            const rec = state.solved[`vocab-ex9:${item.id}`];
+            return `
+              <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-xs border ${rec ? (rec.correct ? "border-emerald-300" : "border-rose-300") : "border-teal-200"}">
+                <div class="text-sm sm:text-base font-bold text-gray-800 leading-relaxed">
+                  <span class="inline-block w-6 h-6 rounded-lg bg-teal-100 text-teal-900 text-xs font-black text-center leading-6 mr-2">${item.id}</span>
+                  ${item.before}
+                  <span class="inline-flex items-center gap-1 bg-teal-50 p-1 rounded-xl border border-teal-300 mx-1">
+                    ${item.opts.map(opt => {
+                      let cls = "bg-white hover:bg-teal-200 text-gray-800";
+                      if (rec) {
+                        if (opt === item.ans) cls = "bg-emerald-600 text-white";
+                        else if (opt === rec.userVal && !rec.correct) cls = "bg-rose-600 text-white";
+                        else cls = "bg-gray-100 text-gray-400";
+                      }
+                      return `<button onclick="recordAnswer('vocab-ex9', ${item.id}, '${opt.replace(/'/g, "\\'")}' === '${item.ans.replace(/'/g, "\\'")}', '${opt.replace(/'/g, "\\'")}'); renderMain();" class="px-3 py-1 rounded-lg text-xs sm:text-sm font-black transition ${cls}">${opt}</button>`;
+                    }).join(" / ")}
+                  </span>
+                  ${item.after}
+                </div>
+                ${rec ? `<div class="mt-2.5 text-xs sm:text-sm text-gray-700 bg-gray-50 p-2.5 rounded-xl border border-gray-200"><i class="fa-solid fa-lightbulb text-amber-500 mr-1.5"></i>${item.exp}</div>` : ""}
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `;
+      return renderExerciseShell("Part II-B. Vocabulary & Grammar", "Exercise 9: Circle the Correct Verb Option", "Tap the grammatically accurate verb form inside each bracket.", "vocab-ex9", 10, body);
+    }
+
+    function renderVocabEx10() {
+      const body = `
+        <div class="space-y-3.5">
+          ${VOCAB_EX10.map(item => {
+            const rec = state.solved[`vocab-ex10:${item.id}`];
+            return `
+              <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-xs border ${rec ? (rec.correct ? "border-emerald-300" : "border-rose-300") : "border-teal-200"}">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div class="text-sm sm:text-base font-bold text-gray-800">
+                    <span class="inline-block w-6 h-6 rounded-lg bg-teal-100 text-teal-900 text-xs font-black text-center leading-6 mr-2">${item.id}</span>
+                    ${item.before}
+                    <span class="inline-block min-w-[68px] text-center px-2.5 py-0.5 rounded-lg border-b-2 font-black ${rec ? (rec.correct ? "bg-emerald-100 border-emerald-600 text-emerald-800" : "bg-rose-100 border-rose-600 text-rose-800") : "bg-amber-50 border-amber-400 text-amber-800"}">
+                      ${rec ? rec.userVal : "_____"}
+                    </span>
+                    ${item.after}
+                  </div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    ${["if", "unless"].map(choice => {
+                      let cls = "bg-white hover:bg-teal-50 border-teal-300 text-gray-800";
+                      if (rec) {
+                        if (choice === item.ans) cls = "bg-emerald-600 border-emerald-600 text-white";
+                        else if (choice === rec.userVal && !rec.correct) cls = "bg-rose-600 border-rose-600 text-white";
+                      }
+                      return `<button onclick="recordAnswer('vocab-ex10', ${item.id}, '${choice}' === '${item.ans}', '${choice}'); renderMain();" class="px-4 py-2 rounded-xl border-2 text-xs sm:text-sm font-black transition ${cls}">${choice}</button>`;
+                    }).join("")}
+                  </div>
+                </div>
+                ${rec ? `<div class="mt-2.5 text-xs sm:text-sm text-gray-700 bg-gray-50 p-2.5 rounded-xl border border-gray-200"><i class="fa-solid fa-lightbulb text-amber-500 mr-1.5"></i>${item.exp}</div>` : ""}
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `;
+      return renderExerciseShell("Part II-B. Vocabulary & Grammar", "Exercise 10: Complete Sentences with 'if' or 'unless'", "Choose 'if' (nếu) or 'unless' (trừ khi / nếu không) to match the meaning.", "vocab-ex10", 10, body);
+    }
+
+    function renderRewriteListExercise(exKey, sectionTitle, exTitle, subtitle, list, starterHint) {
+      const body = `
+        <div class="space-y-4">
+          ${list.map(item => {
+            const rec = state.solved[`${exKey}:${item.id}`];
+            const val = rec?.userVal || "";
+            return `
+              <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-xs border ${rec?.correct ? "border-emerald-300 bg-emerald-50/15" : "border-teal-200"}">
+                <div class="flex items-start justify-between gap-2 mb-2.5">
+                  <div class="text-sm sm:text-base font-bold text-gray-900">
+                    <span class="inline-block w-6 h-6 rounded-lg bg-teal-100 text-teal-900 text-xs font-black text-center leading-6 mr-2">${item.id}</span>
+                    ${item.prompt}
+                  </div>
+                  <button onclick="revealRewrite('${exKey}', ${item.id})" class="shrink-0 text-xs font-bold text-amber-800 hover:text-amber-950 px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 border border-amber-200 transition">
+                    <i class="fa-solid fa-eye mr-1"></i>Show Answer
+                  </button>
+                </div>
+                <div class="flex flex-col sm:flex-row gap-2">
+                  <input id="rw_${exKey}_${item.id}" type="text" value="${val.replace(/"/g, "&quot;")}" placeholder="${starterHint || "Write your sentence here..."}" class="flex-1 px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-teal-500" />
+                  <button onclick="checkRewrite('${exKey}', ${item.id})" class="px-4 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs sm:text-sm font-extrabold shadow shrink-0 transition">
+                    Check
+                  </button>
+                </div>
+                ${rec ? `
+                  <div class="mt-2.5 p-3 rounded-xl text-xs sm:text-sm ${rec.correct ? "bg-emerald-50 text-emerald-900 border border-emerald-200" : "bg-amber-50 text-amber-950 border border-amber-200"}">
+                    <strong>${rec.correct ? "Great job!" : "Model Answer:"}</strong> ${item.answer}
+                  </div>
+                ` : ""}
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `;
+      return renderExerciseShell(sectionTitle, exTitle, subtitle, exKey, list.length, body);
+    }
+
+    function getRewriteListByKey(exKey) {
+      if (exKey === "vocab-ex11") return VOCAB_EX11;
+      if (exKey === "vocab-ex12") return VOCAB_EX12;
+      if (exKey === "vocab-ex13") return VOCAB_EX13;
+      return VOCAB_EX14;
+    }
+
+    function checkRewrite(exKey, id) {
+      const list = getRewriteListByKey(exKey);
+      const item = list.find(x => x.id === id);
+      const val = (document.getElementById(`rw_${exKey}_${id}`)?.value || "").trim();
+      if (!val) { showToast("Please write a sentence first!", false); return; }
+      const normUser = normalizeAnswer(val);
+      const valid = [item.answer, ...(item.alt || [])].map(normalizeAnswer);
+      const isCorrect = valid.includes(normUser);
+      recordAnswer(exKey, id, isCorrect, val);
+      renderMain();
+    }
+
+    function revealRewrite(exKey, id) {
+      const list = getRewriteListByKey(exKey);
+      const item = list.find(x => x.id === id);
+      state.solved[`${exKey}:${id}`] = { correct: true, userVal: item.answer };
+      saveState();
+      renderMain();
+    }
+
+    function renderVocabEx11() {
+      return renderRewriteListExercise("vocab-ex11", "Part II-B. Vocabulary & Grammar", "Exercise 11: Begin Sentences with 'Unless'", "Rewrite each conditional sentence starting with 'Unless' (make necessary verb changes).", VOCAB_EX11, "Unless ...");
+    }
+
+    function renderVocabEx12() {
+      return renderRewriteListExercise("vocab-ex12", "Part II-B. Vocabulary & Grammar", "Exercise 12: Rewrite Using Conditional Sentence Type 1", "Rewrite all 15 sentences as Conditional Type 1 ('If ...').", VOCAB_EX12, "If ...");
+    }
+
+    function renderVocabEx13() {
+      return renderRewriteListExercise("vocab-ex13", "Part II-B. Vocabulary & Grammar", "Exercise 13: Rewrite Without Changing Meaning Using 'unless'", "Transform each 'If ... not' sentence into an equivalent sentence with 'unless'.", VOCAB_EX13, "Rewrite using unless...");
+    }
+
+    function renderVocabEx14() {
+      return renderRewriteListExercise("vocab-ex14", "Part II-B. Vocabulary & Grammar", "Exercise 14: Write Complete Sentences from Cues", "Expand the prompts into complete First Conditional sentences.", VOCAB_EX14, "Write full sentence...");
+    }
+
+    function renderVocabEx15() {
+      const body = `
+        <div class="space-y-4">
+          ${VOCAB_EX15.map(item => {
+            const rec = state.solved[`vocab-ex15:${item.id}`];
+            return `
+              <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-xs border ${rec ? (rec.correct ? "border-emerald-300" : "border-rose-300") : "border-teal-200"}">
+                <div class="text-sm sm:text-base font-bold text-gray-800 mb-3">
+                  <span class="inline-block w-6 h-6 rounded-lg bg-rose-100 text-rose-800 text-xs font-black text-center leading-6 mr-2">${item.id}</span>
+                  ${item.html}
+                </div>
+                <div class="flex items-center gap-2.5 flex-wrap">
+                  <span class="text-xs font-extrabold text-gray-500">Error part:</span>
+                  ${item.opts.map((opt, idx) => {
+                    let cls = "bg-gray-50 hover:bg-teal-50 border-gray-300 text-gray-800";
+                    if (rec) {
+                      if (idx === item.ans) cls = "bg-emerald-600 border-emerald-600 text-white";
+                      else if (idx === rec.userVal && !rec.correct) cls = "bg-rose-600 border-rose-600 text-white";
+                    }
+                    return `<button onclick="recordAnswer('vocab-ex15', ${item.id}, ${idx === item.ans}, ${idx}); renderMain();" class="px-4 py-1.5 rounded-xl border-2 text-xs sm:text-sm font-black transition ${cls}">(${opt})</button>`;
+                  }).join("")}
+                </div>
+                ${rec ? `
+                  <div class="mt-3 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs sm:text-sm text-emerald-950">
+                    <i class="fa-solid fa-wrench text-emerald-600 mr-1.5"></i><strong>Correction:</strong> ${item.fix}
+                  </div>
+                ` : ""}
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `;
+      return renderExerciseShell("Part II-B. Vocabulary & Grammar", "Exercise 15: Identify the Underlined Error", "Select (A), (B), (C), or (D) for the part that must be changed to make each sentence correct.", "vocab-ex15", 5, body);
+    }
+
+    // =========================================================================
+    // 11. PART III-C: SPEAKING EXERCISES
+    // =========================================================================
+    function renderSpeakEx1() {
+      const body = `
+        <div class="space-y-4">
+          ${SPEAKING_EX1.map(item => {
+            const rec = state.solved[`speak-ex1:${item.id}`];
+            return `
+              <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-xs border ${rec ? (rec.correct ? "border-emerald-300" : "border-rose-300") : "border-teal-200"}">
+                <div class="font-extrabold text-sm sm:text-base text-gray-900 mb-3">
+                  <span class="inline-block w-6 h-6 rounded-lg bg-teal-100 text-teal-900 text-xs font-black text-center leading-6 mr-2">${item.id}</span>
+                  ${item.q}
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                  ${item.opts.map((opt, idx) => {
+                    const tag = idx === 0 ? "a" : "b";
+                    let cls = "bg-gray-50 hover:bg-teal-50 border-gray-200 text-gray-800";
+                    if (rec) {
+                      if (idx === item.ans) cls = "bg-emerald-600 border-emerald-600 text-white";
+                      else if (idx === rec.userVal && !rec.correct) cls = "bg-rose-600 border-rose-600 text-white";
+                    }
+                    return `
+                      <button onclick="recordAnswer('speak-ex1', ${item.id}, ${idx === item.ans}, ${idx}); renderMain();" class="p-3 rounded-xl border-2 text-left text-xs sm:text-sm font-bold transition flex items-start gap-2.5 ${cls}">
+                        <span class="w-6 h-6 rounded-lg flex items-center justify-center text-xs font-black shrink-0 ${rec && (idx === item.ans || idx === rec.userVal) ? "bg-white/25 text-white" : "bg-white border border-gray-300 text-gray-700"}">${tag}</span>
+                        <span>B: ${opt}</span>
+                      </button>
+                    `;
+                  }).join("")}
+                </div>
+                ${rec ? `<div class="mt-2.5 p-2.5 rounded-xl bg-amber-50 text-xs sm:text-sm text-amber-950 border border-amber-200"><i class="fa-solid fa-lightbulb text-amber-500 mr-1.5"></i>${item.exp}</div>` : ""}
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `;
+      return renderExerciseShell("Part III-C. Speaking", "Exercise 1: Choose the Correct Response (10 Exchanges)", "Select response (a) or (b) to complete each short exchange.", "speak-ex1", 10, body);
+    }
+
+    function renderDialogueBuilder(exKey, sectionTitle, exTitle, subtitle, dataObj, speaker1Name, speaker2Name, slotStateProp) {
+      const usedLetters = {};
+      dataObj.turns.forEach(t => {
+        const rec = state.solved[`${exKey}:${t.id}`];
+        if (rec?.correct) usedLetters[rec.userVal] = t.id;
+      });
+      const activeSlot = state[slotStateProp];
+
+      const body = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <div class="lg:col-span-7 space-y-3">
+            ${dataObj.turns.map(t => {
+              const rec = state.solved[`${exKey}:${t.id}`];
+              const isSelected = activeSlot === t.id;
+              return `
+                <div onclick="state['${slotStateProp}'] = ${t.id}; renderMain();" class="cursor-pointer bg-white rounded-2xl p-4 border-2 transition ${isSelected ? "border-teal-600 ring-2 ring-teal-200" : rec?.correct ? "border-emerald-300" : "border-teal-200 hover:border-teal-400"}">
+                  <div class="flex items-start gap-2.5 mb-2.5">
+                    <span class="px-2 py-0.5 rounded-lg bg-sky-100 text-sky-900 text-xs font-black shrink-0">${speaker1Name}</span>
+                    <p class="text-sm font-bold text-gray-800">${t.speakerA}</p>
+                  </div>
+                  <div class="flex items-start gap-2.5 pl-3 border-l-4 ${rec?.correct ? "border-emerald-500" : "border-amber-400"}">
+                    <span class="px-2 py-0.5 rounded-lg bg-orange-100 text-orange-900 text-xs font-black shrink-0">${speaker2Name} (${t.id})</span>
+                    ${rec?.correct ? `
+                      <div class="text-sm font-bold text-emerald-900">
+                        <span class="inline-block px-2 py-0.5 rounded bg-emerald-600 text-white text-xs font-black mr-1.5">${rec.userVal}</span>
+                        ${dataObj.choices[rec.userVal]}
+                      </div>
+                    ` : `
+                      <div class="text-xs sm:text-sm font-extrabold ${isSelected ? "text-teal-700" : "text-gray-400"}">
+                        ${isSelected ? "👉 Choose matching response on the right for (" + t.id + ")..." : "Click to select blank (" + t.id + ")"}
+                      </div>
+                    `}
+                  </div>
+                  ${rec?.correct ? `<div class="mt-2 text-xs text-emerald-700 font-semibold"><i class="fa-solid fa-check mr-1"></i>${t.exp}</div>` : ""}
+                </div>
+              `;
+            }).join("")}
+          </div>
+
+          <div class="lg:col-span-5">
+            <div class="sticky top-20 bg-white rounded-3xl p-4 sm:p-5 shadow-md border-2 border-teal-200">
+              <h3 class="font-extrabold text-sm uppercase tracking-wider text-teal-800 mb-3">
+                Response Options (Filling Blank #${activeSlot})
+              </h3>
+              <div class="space-y-2.5">
+                ${Object.entries(dataObj.choices).map(([letter, text]) => {
+                  const used = usedLetters[letter];
+                  return `
+                    <button ${used ? "disabled" : ""} onclick="placeDialogueChoice('${exKey}', '${slotStateProp}', '${letter}')" class="w-full text-left p-3 rounded-2xl border-2 text-xs sm:text-sm font-bold transition flex items-start gap-2.5 ${used ? "bg-gray-100 border-gray-200 text-gray-400 opacity-60 cursor-not-allowed" : "bg-teal-50/50 hover:bg-teal-700 hover:text-white hover:border-teal-700 border-teal-200 text-gray-800"}">
+                      <span class="w-6 h-6 rounded-lg bg-white text-teal-800 border border-teal-300 flex items-center justify-center font-black text-xs shrink-0">${letter}</span>
+                      <span>${text}</span>
+                    </button>
+                  `;
+                }).join("")}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+      return renderExerciseShell(sectionTitle, exTitle, subtitle, exKey, 6, body);
+    }
+
+    function placeDialogueChoice(exKey, slotStateProp, letter) {
+      const dataObj = exKey === "speak-ex2" ? SPEAKING_EX2 : SPEAKING_EX3;
+      const slotId = state[slotStateProp];
+      const turn = dataObj.turns.find(t => t.id === slotId);
+      if (!turn) return;
+      const isCorrect = turn.ans === letter;
+      recordAnswer(exKey, slotId, isCorrect, letter);
+      if (isCorrect) {
+        const next = dataObj.turns.find(t => !state.solved[`${exKey}:${t.id}`]?.correct);
+        if (next) state[slotStateProp] = next.id;
+      }
+      renderMain();
+    }
+
+    function renderSpeakEx2() {
+      return renderDialogueBuilder(
+        "speak-ex2",
+        "Part III-C. Speaking",
+        "Exercise 2: Dialogue Builder — Chuong Village Conical Hat",
+        "Complete the conversation between Linda and Mai using sentences A–F.",
+        SPEAKING_EX2,
+        "Linda",
+        "Mai",
+        "selectedSpeak2Slot"
+      );
+    }
+
+    function renderSpeakEx3() {
+      return renderDialogueBuilder(
+        "speak-ex3",
+        "Part III-C. Speaking",
+        "Exercise 3: Dialogue Builder — Whale (Cau Ngu) Festival",
+        "Complete the conversation between Nick and Phong using sentences A–G (1 extra sentence is not needed).",
+        SPEAKING_EX3,
+        "Nick",
+        "Phong",
+        "selectedSpeak3Slot"
+      );
+    }
+
+    function renderSpeakEx4() {
+      const body = `
+        <div class="space-y-3.5">
+          ${SPEAKING_EX4.map(item => {
+            const rec = state.solved[`speak-ex4:${item.id}`];
+            return `
+              <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-xs border ${rec ? (rec.correct ? "border-emerald-300" : "border-rose-300") : "border-teal-200"}">
+                <div class="text-sm sm:text-base font-bold text-gray-800 leading-relaxed">
+                  <span class="inline-block w-6 h-6 rounded-lg bg-teal-100 text-teal-900 text-xs font-black text-center leading-6 mr-2">${item.id}</span>
+                  ${item.before}
+                  <span class="inline-flex flex-wrap items-center gap-1 bg-amber-50 p-1 rounded-xl border border-amber-300 mx-1">
+                    ${item.opts.map(opt => {
+                      let cls = "bg-white hover:bg-amber-200 text-gray-800";
+                      if (rec) {
+                        if (opt === item.ans) cls = "bg-emerald-600 text-white";
+                        else if (opt === rec.userVal && !rec.correct) cls = "bg-rose-600 text-white";
+                        else cls = "bg-gray-100 text-gray-400";
+                      }
+                      return `<button onclick="recordAnswer('speak-ex4', ${item.id}, '${opt.replace(/'/g, "\\'")}' === '${item.ans.replace(/'/g, "\\'")}', '${opt.replace(/'/g, "\\'")}'); renderMain();" class="px-2.5 py-1 rounded-lg text-xs sm:text-sm font-black transition ${cls}">${opt}</button>`;
+                    }).join(" / ")}
+                  </span>
+                  ${item.after}
+                </div>
+                ${rec ? `<div class="mt-2.5 text-xs sm:text-sm text-gray-700 bg-gray-50 p-2.5 rounded-xl border border-gray-200"><i class="fa-solid fa-lightbulb text-amber-500 mr-1.5"></i>${item.exp}</div>` : ""}
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `;
+      return renderExerciseShell("Part III-C. Speaking", "Exercise 4: Expressing Certainty & Uncertainty (11 Sentences)", "Tap the most suitable expression inside each bracket.", "speak-ex4", 11, body);
+    }
+
+    // =========================================================================
+    // 12. PART III-D: READING EXERCISES
+    // =========================================================================
+    function renderReadEx1() {
+      const letters = ["A", "B", "C", "D"];
+      const body = `
+        <div class="space-y-8">
+          ${READING_EX1.map(block => {
+            let renderedPassage = block.passageHtml;
+            block.questions.forEach((q, qIdx) => {
+              const rec = state.solved[`read-ex1:${q.id}`];
+              const numLabel = qIdx + 1;
+              const replacement = rec?.correct
+                ? `<span class="px-2 py-0.5 rounded-lg bg-emerald-100 text-emerald-900 border border-emerald-400 font-black">(${numLabel}) ${q.opts[q.ans]}</span>`
+                : `<span class="px-2 py-0.5 rounded-lg bg-amber-100 text-amber-900 border border-amber-400 font-black">(${numLabel}) _______</span>`;
+              renderedPassage = renderedPassage.replace(`<span class="blank-pill" data-q="${q.id}">(${numLabel}) _______</span>`, replacement);
+            });
+
+            return `
+              <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-md border-2 border-teal-200">
+                <h3 class="font-display text-lg sm:text-xl font-extrabold text-teal-800 mb-3">${block.title}</h3>
+                <div class="p-4 sm:p-5 rounded-2xl bg-teal-50/50 border border-teal-200 text-sm sm:text-base leading-loose text-gray-800 whitespace-pre-line mb-5">
+                  ${renderedPassage}
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                  ${block.questions.map((q, qIdx) => {
+                    const rec = state.solved[`read-ex1:${q.id}`];
+                    return `
+                      <div class="p-3.5 rounded-2xl border ${rec ? (rec.correct ? "border-emerald-300 bg-emerald-50/25" : "border-rose-300 bg-rose-50/25") : "border-gray-200 bg-gray-50/50"}">
+                        <div class="text-xs font-black uppercase text-gray-500 mb-2">Blank (${qIdx + 1})</div>
+                        <div class="grid grid-cols-2 gap-2">
+                          ${q.opts.map((opt, oIdx) => {
+                            let cls = "bg-white hover:bg-teal-50 border-gray-300 text-gray-800";
+                            if (rec) {
+                              if (oIdx === q.ans) cls = "bg-emerald-600 border-emerald-600 text-white";
+                              else if (oIdx === rec.userVal && !rec.correct) cls = "bg-rose-600 border-rose-600 text-white";
+                            }
+                            return `
+                              <button onclick="recordAnswer('read-ex1', ${q.id}, ${oIdx === q.ans}, ${oIdx}); renderMain();" class="px-2.5 py-2 rounded-xl border text-xs font-bold text-left transition flex items-center gap-1.5 ${cls}">
+                                <span class="font-black">${letters[oIdx]}.</span>
+                                <span class="truncate">${opt}</span>
+                              </button>
+                            `;
+                          }).join("")}
+                        </div>
+                        ${rec ? `<div class="mt-2 text-xs text-gray-700"><i class="fa-solid fa-lightbulb text-amber-500 mr-1"></i>${q.exp}</div>` : ""}
+                      </div>
+                    `;
+                  }).join("")}
+                </div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `;
+      return renderExerciseShell("Part III-D. Reading", "Exercise 1: Cloze Reading Passages (2 Passages)", "Choose A, B, C, or D for each numbered blank in both technology & communication passages.", "read-ex1", 10, body);
+    }
+
+    function renderReadEx2() {
+      const letters = ["A", "B", "C", "D"];
+      const tabs = [
+        { label: "Passage 1: Big City (6 Qs)", idx: 0 },
+        { label: "Passage 2: Mongolia (5 Qs)", idx: 1 },
+        { label: "Passage 3: Wodaabe Tribe (5 Qs)", idx: 2 },
+        { label: "Passage 4: Aborigines (5 Qs)", idx: 3 },
+        { label: "All 4 Passages", idx: 4 }
+      ];
+
+      const selectedPassages = state.readEx2Page === 4 ? READING_EX2 : [READING_EX2[state.readEx2Page]];
+
+      const filterBar = `
+        <div class="flex flex-wrap gap-2 mb-5">
+          ${tabs.map(t => {
+            const active = state.readEx2Page === t.idx;
+            let badge = "";
+            if (t.idx < 4) {
+              const pObj = READING_EX2[t.idx];
+              const done = pObj.questions.filter(q => state.solved[`read-ex2:${q.id}`]?.correct).length;
+              badge = `<span class="px-1.5 py-0.5 rounded-md text-[10px] ${active ? "bg-black/15" : "bg-gray-100"}">${done}/${pObj.questions.length}</span>`;
+            }
+            return `
+              <button onclick="state.readEx2Page = ${t.idx}; renderMain();" class="px-3.5 py-2 rounded-xl text-xs font-extrabold border transition flex items-center gap-1.5 ${active ? "bg-amber-400 text-teal-950 border-amber-500 shadow" : "bg-white hover:bg-teal-50 text-gray-700 border-teal-200"}">
+                <span>${t.label}</span>
+                ${badge}
+              </button>
+            `;
+          }).join("")}
+        </div>
+      `;
+
+      const body = filterBar + `
+        <div class="space-y-8">
+          ${selectedPassages.map(block => `
+            <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-md border-2 border-teal-200">
+              <h3 class="font-display text-lg sm:text-xl font-extrabold text-teal-800 mb-3">${block.title}</h3>
+              <div class="p-4 sm:p-5 rounded-2xl bg-teal-50/50 border border-teal-200 text-sm sm:text-base leading-relaxed text-gray-800 whitespace-pre-line mb-5">
+                ${block.text}
+              </div>
+              <div class="space-y-4">
+                ${block.questions.map((q, idx) => {
+                  const rec = state.solved[`read-ex2:${q.id}`];
+                  return `
+                    <div class="p-4 rounded-2xl border ${rec ? (rec.correct ? "border-emerald-300" : "border-rose-300") : "border-gray-200"}">
+                      <div class="font-bold text-sm sm:text-base text-gray-900 mb-2.5">
+                        <span class="inline-block w-6 h-6 rounded-lg bg-teal-100 text-teal-900 text-xs font-black text-center leading-6 mr-2">${idx + 1}</span>
+                        ${q.q}
+                      </div>
+                      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        ${q.opts.map((opt, oIdx) => {
+                          let cls = "bg-gray-50 hover:bg-teal-50 border-gray-200 text-gray-800";
+                          if (rec) {
+                            if (oIdx === q.ans) cls = "bg-emerald-600 border-emerald-600 text-white";
+                            else if (oIdx === rec.userVal && !rec.correct) cls = "bg-rose-600 border-rose-600 text-white";
+                          }
+                          return `
+                            <button onclick="recordAnswer('read-ex2', ${q.id}, ${oIdx === q.ans}, ${oIdx}); renderMain();" class="p-2.5 rounded-xl border text-left text-xs sm:text-sm font-bold transition flex items-start gap-2 ${cls}">
+                              <span class="font-black shrink-0">${letters[oIdx]}.</span>
+                              <span>${opt}</span>
+                            </button>
+                          `;
+                        }).join("")}
+                      </div>
+                      ${rec ? `<div class="mt-2.5 p-2.5 rounded-xl bg-amber-50 text-xs sm:text-sm text-amber-950 border border-amber-200"><i class="fa-solid fa-lightbulb text-amber-500 mr-1.5"></i>${q.exp}</div>` : ""}
+                    </div>
+                  `;
+                }).join("")}
+              </div>
+            </div>
+          `).join("")}
+        </div>
+      `;
+      return renderExerciseShell("Part III-D. Reading", "Exercise 2: Reading Comprehension (4 Passages • 21 Questions)", "Switch between the 4 lifestyle passages or view all at once.", "read-ex2", 21, body);
+    }
+
+    function renderReadEx3() {
+      const body = `
+        <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-md border-2 border-teal-200">
+          <h3 class="font-display text-lg sm:text-xl font-extrabold text-teal-800 mb-3">${READING_EX3.title}</h3>
+          <div class="p-4 sm:p-5 rounded-2xl bg-teal-50/50 border border-teal-200 text-sm sm:text-base leading-relaxed text-gray-800 whitespace-pre-line mb-6">
+            ${READING_EX3.text}
+          </div>
+          <div class="space-y-4">
+            ${READING_EX3.questions.map(q => {
+              const rec = state.solved[`read-ex3:${q.id}`];
+              const savedText = rec?.userVal || "";
+              return `
+                <div class="p-4 rounded-2xl border ${rec?.correct ? "border-emerald-300 bg-emerald-50/20" : "border-gray-200"}">
+                  <div class="font-bold text-sm sm:text-base text-gray-900 mb-2">
+                    <span class="inline-block w-6 h-6 rounded-lg bg-teal-100 text-teal-900 text-xs font-black text-center leading-6 mr-2">${q.id}</span>
+                    ${q.q}
+                  </div>
+                  <div class="flex flex-col sm:flex-row gap-2">
+                    <input id="read3_in_${q.id}" type="text" value="${savedText.replace(/"/g, "&quot;")}" placeholder="Type your answer based on the text..." class="flex-1 px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-teal-500" />
+                    <button onclick="checkReadEx3(${q.id})" class="px-4 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs sm:text-sm font-extrabold shadow shrink-0 transition">
+                      Check Answer
+                    </button>
+                  </div>
+                  ${rec ? `
+                    <div class="mt-2.5 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs sm:text-sm text-emerald-950">
+                      <strong class="text-emerald-800"><i class="fa-solid fa-check-circle mr-1"></i>Model Answer:</strong> ${q.model}
+                    </div>
+                  ` : ""}
+                </div>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      `;
+      return renderExerciseShell("Part III-D. Reading", "Exercise 3: Read the Text and Answer Questions (The Tay Ethnic Group)", "Read the passage and write short answers to questions 1–5.", "read-ex3", 5, body);
+    }
+
+    function checkReadEx3(qId) {
+      const q = READING_EX3.questions.find(x => x.id === qId);
+      const val = (document.getElementById(`read3_in_${qId}`)?.value || "").trim();
+      if (!val) { showToast("Please type your answer first!", false); return; }
+      const lower = val.toLowerCase();
+      const hasKeyword = q.keywords.some(kw => lower.includes(kw.toLowerCase()));
+      recordAnswer("read-ex3", qId, hasKeyword, val);
+      renderMain();
+    }
+
+    // =========================================================================
+    // 13. PART III-E: WRITING WORD-TILE BUILDER (ALL 20 SENTENCES)
+    // =========================================================================
+    function renderWriteEx1() {
+      const ranges = [
+        { label: "Set 1: Sentences 1–10", start: 0, end: 10 },
+        { label: "Set 2: Sentences 11–20", start: 10, end: 20 },
+        { label: "All 20 Sentences", start: 0, end: 20 }
+      ];
+      const curRange = ranges[state.writeEx1Page] || ranges[0];
+      const slice = WRITING_EX1.slice(curRange.start, curRange.end);
+
+      const filterBar = `
+        <div class="flex flex-wrap gap-2 mb-5">
+          ${ranges.map((r, i) => {
+            let subDone = 0;
+            for (let q = r.start + 1; q <= r.end; q++) {
+              if (state.solved[`write-ex1:${q}`]?.correct) subDone++;
+            }
+            const totalInSlice = r.end - r.start;
+            const active = state.writeEx1Page === i;
+            return `
+              <button onclick="state.writeEx1Page = ${i}; renderMain();" class="px-3.5 py-2 rounded-xl text-xs font-extrabold border transition flex items-center gap-1.5 ${active ? "bg-amber-400 text-teal-950 border-amber-500 shadow" : "bg-white hover:bg-teal-50 text-gray-700 border-teal-200"}">
+                <span>${r.label}</span>
+                <span class="px-1.5 py-0.5 rounded-md text-[10px] ${active ? "bg-black/15" : "bg-gray-100"}">${subDone}/${totalInSlice}</span>
+              </button>
+            `;
+          }).join("")}
+        </div>
+      `;
+
+      const cards = `
+        <div class="space-y-4">
+          ${slice.map(item => {
+            const tokens = item.tokens;
+            const bKey = `write-ex1:${item.id}`;
+            if (!state.writeBuilder[bKey]) state.writeBuilder[bKey] = [];
+            const chosenIndices = state.writeBuilder[bKey];
+            const rec = state.solved[bKey];
+            const builtSentence = chosenIndices.map(i => tokens[i]).join(" ");
+
+            return `
+              <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-xs border ${rec?.correct ? "border-emerald-300 bg-emerald-50/15" : "border-teal-200"}">
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <span class="text-xs font-black uppercase tracking-wider text-teal-900 bg-teal-50 px-2.5 py-1 rounded-lg">Sentence #${item.id}</span>
+                  <div class="flex items-center gap-2">
+                    <button onclick="undoWriteToken('${bKey}')" class="text-xs font-bold text-gray-600 hover:text-teal-700 px-2 py-1 rounded-lg hover:bg-teal-50 transition">
+                      <i class="fa-solid fa-delete-left mr-1"></i>Undo
+                    </button>
+                    <button onclick="state.writeBuilder['${bKey}'] = []; renderMain();" class="text-xs font-bold text-gray-500 hover:text-rose-600 px-2 py-1 rounded-lg hover:bg-rose-50 transition">
+                      <i class="fa-solid fa-rotate-left mr-1"></i>Reset
+                    </button>
+                    <button onclick="revealWriteEx1(${item.id})" class="text-xs font-bold text-amber-800 hover:text-amber-950 px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 border border-amber-200 transition">
+                      <i class="fa-solid fa-eye mr-1"></i>Hint / Reveal
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Assembled Sentence Area -->
+                <div class="min-h-[52px] p-3 rounded-xl bg-teal-50/60 border-2 border-dashed border-teal-300 flex flex-wrap items-center gap-1.5 mb-3">
+                  ${chosenIndices.length === 0 ? `<span class="text-xs text-gray-400 font-semibold">Tap the scrambled tiles below in the right order...</span>` : ""}
+                  ${chosenIndices.map((tokIdx, pos) => `
+                    <button onclick="removeWriteToken('${bKey}', ${pos})" class="px-2.5 py-1.5 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-xs sm:text-sm font-bold shadow-2xs transition">
+                      ${tokens[tokIdx]}
+                    </button>
+                  `).join("")}
+                </div>
+
+                <!-- Scrambled Tiles -->
+                <div class="flex flex-wrap gap-1.5 mb-3">
+                  ${tokens.map((tok, idx) => {
+                    const isUsed = chosenIndices.includes(idx);
+                    return `
+                      <button ${isUsed ? "disabled" : ""} onclick="addWriteToken('${bKey}', ${idx})" class="px-3 py-1.5 rounded-xl border text-xs sm:text-sm font-bold transition ${isUsed ? "bg-gray-100 border-gray-200 text-gray-300 cursor-default" : "bg-white hover:bg-amber-100 border-teal-300 text-gray-800 shadow-2xs active:scale-95"}">
+                        ${tok}
+                      </button>
+                    `;
+                  }).join("")}
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-gray-100">
+                  <div class="text-xs text-gray-500 font-semibold truncate max-w-full">
+                    Preview: <span class="text-gray-800 font-bold">${builtSentence || "—"}</span>
+                  </div>
+                  <button onclick="checkWriteEx1(${item.id})" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow transition">
+                    <i class="fa-solid fa-check mr-1"></i>Check Sentence
+                  </button>
+                </div>
+
+                ${rec ? `
+                  <div class="mt-3 p-3 rounded-xl text-xs sm:text-sm ${rec.correct ? "bg-emerald-50 text-emerald-900 border border-emerald-200" : "bg-rose-50 text-rose-900 border border-rose-200"}">
+                    <strong>${rec.correct ? "Correct!" : "Correct Order:"}</strong> ${item.answer}
+                  </div>
+                ` : ""}
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `;
+
+      return renderExerciseShell("Part III-E. Writing", "Exercise 1: Reorder the Words to Make Correct Sentences (20 Qs)", "Tap the scrambled word tiles in sequence to build each sentence.", "write-ex1", 20, filterBar + cards);
+    }
+
+    function addWriteToken(bKey, idx) {
+      if (!state.writeBuilder[bKey]) state.writeBuilder[bKey] = [];
+      if (!state.writeBuilder[bKey].includes(idx)) {
+        state.writeBuilder[bKey].push(idx);
+        renderMain();
+      }
+    }
+
+    function undoWriteToken(bKey) {
+      if (state.writeBuilder[bKey] && state.writeBuilder[bKey].length > 0) {
+        state.writeBuilder[bKey].pop();
+        renderMain();
+      }
+    }
+
+    function removeWriteToken(bKey, pos) {
+      if (state.writeBuilder[bKey]) {
+        state.writeBuilder[bKey].splice(pos, 1);
+        renderMain();
+      }
+    }
+
+    function checkWriteEx1(id) {
+      const item = WRITING_EX1.find(x => x.id === id);
+      const bKey = `write-ex1:${id}`;
+      const chosen = state.writeBuilder[bKey] || [];
+      if (chosen.length === 0) { showToast("Tap some tiles first!", false); return; }
+      const userStr = chosen.map(i => item.tokens[i]).join(" ");
+      const normUser = normalizeAnswer(userStr);
+      const valid = [item.answer, ...(item.alt || [])].map(normalizeAnswer);
+      const isCorrect = valid.includes(normUser);
+      recordAnswer("write-ex1", id, isCorrect, userStr);
+      renderMain();
+    }
+
+    function revealWriteEx1(id) {
+      const item = WRITING_EX1.find(x => x.id === id);
+      state.solved[`write-ex1:${id}`] = { correct: true, userVal: item.answer };
+      saveState();
+      renderMain();
+    }
+
+    // =========================================================================
+    // 14. MAIN ROUTER
+    // =========================================================================
+    function renderMain() {
+      const container = document.getElementById("mainContent");
+      switch (state.activeRoute) {
+        case "home": container.innerHTML = renderHome(); break;
+        case "theory-vocab": container.innerHTML = renderTheoryVocab(); break;
+        case "theory-grammar": container.innerHTML = renderTheoryGrammar(); break;
+        case "theory-pron": container.innerHTML = renderTheoryPron(); break;
+        case "phon-ex1": container.innerHTML = renderPhonEx1(); break;
+        case "phon-ex2": container.innerHTML = renderPhonEx2(); break;
+        case "phon-ex3": container.innerHTML = renderPhonEx3(); break;
+        case "phon-ex4": container.innerHTML = renderPhonEx4(); break;
+        case "vocab-ex1": container.innerHTML = renderVocabEx1(); break;
+        case "vocab-ex2": container.innerHTML = renderVocabEx2(); break;
+        case "vocab-ex3": container.innerHTML = renderVocabEx3(); break;
+        case "vocab-ex4": container.innerHTML = renderVocabEx4(); break;
+        case "vocab-ex5": container.innerHTML = renderVocabEx5(); break;
+        case "vocab-ex6": container.innerHTML = renderVocabEx6(); break;
+        case "vocab-ex7": container.innerHTML = renderVocabEx7(); break;
+        case "vocab-ex8": container.innerHTML = renderVocabEx8(); break;
+        case "vocab-ex9": container.innerHTML = renderVocabEx9(); break;
+        case "vocab-ex10": container.innerHTML = renderVocabEx10(); break;
+        case "vocab-ex11": container.innerHTML = renderVocabEx11(); break;
+        case "vocab-ex12": container.innerHTML = renderVocabEx12(); break;
+        case "vocab-ex13": container.innerHTML = renderVocabEx13(); break;
+        case "vocab-ex14": container.innerHTML = renderVocabEx14(); break;
+        case "vocab-ex15": container.innerHTML = renderVocabEx15(); break;
+        case "speak-ex1": container.innerHTML = renderSpeakEx1(); break;
+        case "speak-ex2": container.innerHTML = renderSpeakEx2(); break;
+        case "speak-ex3": container.innerHTML = renderSpeakEx3(); break;
+        case "speak-ex4": container.innerHTML = renderSpeakEx4(); break;
+        case "read-ex1": container.innerHTML = renderReadEx1(); break;
+        case "read-ex2": container.innerHTML = renderReadEx2(); break;
+        case "read-ex3": container.innerHTML = renderReadEx3(); break;
+        case "write-ex1": container.innerHTML = renderWriteEx1(); break;
+        default: container.innerHTML = renderHome();
+      }
+    }
+
+    window.onload = function () {
+      loadState();
+      updateHeaderHUD();
+      renderSidebar();
+      renderMain();
+    };
+  </script>
+</body>
+</html>
